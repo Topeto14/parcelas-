@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
+import java.util.Locale;
 
 @Service
 public class ParcelaServiceImpl implements ParcelaService{
@@ -50,6 +51,30 @@ public class ParcelaServiceImpl implements ParcelaService{
     @Override
     public List<Parcela> buscarPorTipoCultivo(TipoCultivo tipoCultivo) {
         return parcelaRepository.findByTipoCultivo(tipoCultivo);
+    }
+
+    @Override
+    public List<Parcela> buscar(String texto, TipoCultivo cultivo) {
+        String busqueda = texto == null
+                ? ""
+                : texto.trim().toLowerCase(Locale.ROOT);
+
+        return parcelaRepository.findAllByOrderByNombreAsc()
+                .stream()
+                .filter(parcela ->
+                        busqueda.isEmpty()
+                                || (parcela.getNombre() != null
+                                && parcela.getNombre()
+                                .toLowerCase(Locale.ROOT)
+                                .contains(busqueda))
+                                || (parcela.getUbicacion() != null
+                                && parcela.getUbicacion()
+                                .toLowerCase(Locale.ROOT)
+                                .contains(busqueda)))
+                .filter(parcela ->
+                        cultivo == null
+                                || parcela.getTipoCultivo() == cultivo)
+                .toList();
     }
 
 
