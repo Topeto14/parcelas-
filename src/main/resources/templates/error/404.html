@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina(~{::title}, 'inicio', ~{::section})}">
+<head>
+    <title>404 - Página no encontrada</title>
+</head>
+<body>
+<section>
+    <div id="layoutError" class="py-5">
+        <div id="layoutError_content">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6">
+                        <div class="text-center mt-4">
+                            <svg class="mb-4" width="220" height="110" viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect x="10" y="10" width="200" height="90" rx="12" fill="#e9f5ee" stroke="#198754" stroke-width="2" stroke-dasharray="6 4"/>
+                                <text x="110" y="68" text-anchor="middle" fill="#198754" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800">404</text>
+                            </svg>
+                            <h2 class="h4 fw-bold text-dark mb-2">Recurso o página no encontrada</h2>
+                            <p class="lead text-muted mb-2">La URL solicitada no existe en este servidor.</p>
+                            <p th:if="${path}" class="small text-secondary mb-4">
+                                Ruta solicitada: <code class="text-success" th:text="${path}">/ruta</code>
+                            </p>
+                            <a th:href="@{/}" class="btn btn-success px-4">
+                                <i class="bi bi-arrow-left me-1"></i>
+                                Volver al panel
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

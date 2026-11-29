@@ -11,4 +11,5 @@ public interface ParcelaService {
     void eliminar(Long id);
     double superficieTotal();
     List<Parcela> buscarPorTipoCultivo(TipoCultivo tipoCultivo);
+    List<Parcela> buscar(String texto, TipoCultivo cultivo);
 }

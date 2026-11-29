@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina(~{::title}, 'producciones', ~{::section})}">
+<head>
+    <title>Detalle de producción - AgroTech</title>
+</head>
+<body>
+<section>
+    <h1 class="h2 mb-4 fw-bold">Detalle de la producción</h1>
+
+    <div class="card shadow-sm border-0" style="max-width: 480px;">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+            <h2 class="h5 mb-0 fw-bold" th:text="${produccion.producto.etiqueta}">Producto</h2>
+            <span class="badge"
+                  th:classappend="${produccion.calidad.name() == 'EXTRA'} ? 'bg-success' : (${produccion.calidad.name() == 'PRIMERA'} ? 'bg-primary' : 'bg-warning text-dark')"
+                  th:text="${produccion.calidad.name() == 'EXTRA' ? '★ Extra' : produccion.calidad}">EXTRA</span>
+        </div>
+        <div class="card-body p-4">
+            <dl class="row mb-0">
+                <dt class="col-sm-5 text-muted">ID de registro</dt>
+                <dd class="col-sm-7" th:text="'#' + ${produccion.id}">#1</dd>
+
+                <dt class="col-sm-5 text-muted">Cantidad recolectada</dt>
+                <dd class="col-sm-7 fw-semibold"
+                    th:text="${#numbers.formatDecimal(produccion.cantidadKg, 1, 1)} + ' kg'">1.000,0 kg</dd>
+
+                <dt class="col-sm-5 text-muted">Fecha de recolección</dt>
+                <dd class="col-sm-7"
+                    th:text="${#temporals.format(produccion.fechaRecoleccion, 'dd/MM/yyyy')}">01/01/2026</dd>
+            </dl>
+        </div>
+        <div class="card-footer bg-white d-flex justify-content-between py-3">
+            <a th:href="@{/producciones}" class="btn btn-outline-secondary">Volver atrás</a>
+            <a th:href="@{/producciones/{id}/editar(id=${produccion.id})}" class="btn btn-primary">Editar</a>
+        </div>
+    </div>
+</section>
+</body>
+</html>

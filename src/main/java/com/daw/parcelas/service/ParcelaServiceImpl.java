@@ -40,9 +40,8 @@ public class ParcelaServiceImpl implements ParcelaService{
 
     @Override
     public double superficieTotal() {
-        return parcelaRepository.findAll()
-                .stream()
-                .mapToDouble(p -> p.getSuperficie())
+        return parcelaRepository.findAll().stream()
+                .mapToDouble(Parcela::getSuperficie)
                 .sum();
     }
 
@@ -50,6 +49,17 @@ public class ParcelaServiceImpl implements ParcelaService{
     @Override
     public List<Parcela> buscarPorTipoCultivo(TipoCultivo tipoCultivo) {
         return parcelaRepository.findByTipoCultivo(tipoCultivo);
+    }
+
+    @Override
+    public List<Parcela> buscar(String texto, TipoCultivo cultivo) {
+        String q = (texto == null) ? "" : texto.trim().toLowerCase();
+        return parcelaRepository.findAll().stream()
+                .filter(p -> q.isEmpty()
+                        || p.getNombre().toLowerCase().contains(q)
+                        || p.getUbicacion().toLowerCase().contains(q))
+                .filter(p -> cultivo == null || p.getTipoCultivo() == cultivo)
+                .toList();
     }
 
 
