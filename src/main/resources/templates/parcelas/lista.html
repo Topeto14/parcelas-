@@ -1,68 +1,144 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina(~{::title}, 'parcelas', ~{::section})}">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
-    <title>lista</title>
+    <title>Parcelas · AgroTech</title>
 </head>
-<body class="container mt-5">
+<body>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h1>Listado de Parcelas</h1>
-    <a th:href="@{/parcelas/nueva}" class="btn btn-primary">+ Nueva parcela</a>
-</div>
+<section>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Parcelas</h1>
 
-<div class="d-flex flex-wrap gap-2 mb-4">
-    <a th:href="@{/parcelas}" class="btn btn-outline-secondary">
-        Todos
-    </a>
+        <a th:href="@{/parcelas/nueva}" class="btn btn-success">
+            <i class="bi bi-plus-circle me-2"></i>Nueva parcela
+        </a>
+    </div>
 
-    <a th:each="t : ${tipos}"
-       th:href="@{/parcelas/cultivo/{tipo}(tipo=${t.name()})}"
-       th:text="${t.etiqueta}"
-       class="btn btn-outline-success">
-    </a>
-</div>
+    <form th:action="@{/parcelas}"
+          method="get"
+          class="row g-3 align-items-end mb-4">
 
-<table class="table table-striped table-hover" th:if="${!parcelas.isEmpty()}">
-    <thead class="table-dark">
-    <tr>
-        <th>Nombre</th>
-        <th>Ubicación</th>
-        <th>Superficie (ha)</th>
-        <th>Cultivo</th>
-        <th>Acciones</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="p : ${parcelas}">
-        <td><a th:href="@{/parcelas/{id}(id=${p.id})}" th:text="${p.nombre}" class="text-decoration-none fw-bold"></a></td>
-        <td th:text="${p.ubicacion}"></td>
-        <td th:text="${p.superficie}"></td>
-        <td th:text="${p.tipoCultivo?.etiqueta}"></td>
-        <td>
-            <a th:href="@{/parcelas/{id}/editar(id=${p.id})}"
-               class="btn btn-warning btn-sm">
-                Editar
+        <div class="col-md-5">
+            <label for="q" class="form-label">
+                Nombre o ubicación
+            </label>
+
+            <input type="search"
+                   id="q"
+                   name="q"
+                   class="form-control"
+                   th:value="${q}"
+                   placeholder="Escribe para buscar">
+        </div>
+
+        <div class="col-md-3">
+            <label for="cultivo" class="form-label">
+                Tipo de cultivo
+            </label>
+
+            <select id="cultivo"
+                    name="cultivo"
+                    class="form-select">
+
+                <option value="">Todos</option>
+
+                <option th:each="t : ${tipos}"
+                        th:value="${t}"
+                        th:text="${t.etiqueta}"
+                        th:selected="${t == cultivoSel}">
+                </option>
+            </select>
+        </div>
+
+        <div class="col-md-4 d-flex gap-2">
+            <button type="submit" class="btn btn-success">
+                Filtrar
+            </button>
+
+            <a th:href="@{/parcelas}"
+               class="btn btn-outline-secondary">
+                Limpiar
             </a>
-            <form th:action="@{/parcelas/{id}/eliminar(id=${p.id})}" method="post" onsubmit="return confirm('¿Seguro que quieres eliminar esta parcela?');" style="display:inline;">
-                <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
-            </form>
-        </td>
-    </tr>
-    </tbody>
-</table>
+        </div>
+    </form>
 
-<p class="fw-bold">
-    Superficie total de todas las parcelas:
-    <span th:text="${superficieTotal}"></span>
-    ha
-</p>
+    <div th:if="${#lists.isEmpty(parcelas)}"
+         class="alert alert-info">
+        No hay parcelas para mostrar.
+    </div>
 
-<div th:if="${parcelas.isEmpty()}" class="alert alert-warning text-center">
-    No hay parcelas para mostrar.
-</div>
+    <div th:unless="${#lists.isEmpty(parcelas)}"
+         class="table-responsive">
+
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+            <tr>
+                <th scope="col">N.º</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Ubicación</th>
+                <th scope="col">Superficie</th>
+                <th scope="col">Cultivo</th>
+                <th scope="col">Acciones</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="p, estado : ${parcelas}">
+                <td th:text="${estado.count}"></td>
+
+                <td>
+                    <a th:href="@{/parcelas/{id}(id=${p.id})}"
+                       th:text="${p.nombre}">
+                        Nombre de la parcela
+                    </a>
+                </td>
+
+                <td th:text="${p.ubicacion}"></td>
+
+                <td th:text="${#numbers.formatDecimal(
+                        p.superficie, 1, 'POINT', 2, 'COMMA')} + ' ha'">
+                </td>
+
+                <td>
+                    <span class="badge text-bg-success"
+                          th:text="${p.tipoCultivo?.etiqueta}">
+                    </span>
+                </td>
+
+                <td>
+                    <a th:href="@{/parcelas/{id}/editar(id=${p.id})}"
+                       class="btn btn-sm btn-outline-primary">
+                        Editar
+                    </a>
+
+                    <button th:replace="~{fragmentos/comunes :: botonEliminar(
+                                @{/parcelas/{id}/eliminar(id=${p.id})},
+                                ${p.nombre})}">
+                    </button>
+                </td>
+            </tr>
+            </tbody>
+
+            <tfoot>
+            <tr th:with="total=${#aggregates.sum(parcelas.![superficie])}">
+                <td colspan="3">
+                    Parcelas mostradas:
+                    <strong th:text="${#lists.size(parcelas)}">0</strong>
+                </td>
+
+                <td colspan="3">
+                    Superficie mostrada:
+                    <strong th:text="${#numbers.formatDecimal(
+                            total, 1, 'POINT', 2, 'COMMA')} + ' ha'">
+                    </strong>
+                </td>
+            </tr>
+            </tfoot>
+        </table>
+    </div>
+</section>
 
 </body>
 </html>
