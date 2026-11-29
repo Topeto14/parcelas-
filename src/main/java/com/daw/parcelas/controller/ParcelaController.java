@@ -64,4 +64,14 @@ public class ParcelaController {
         model.addAttribute("tipos", TipoCultivo.values());
         return "parcelas/formulario";
     }
+
+    @GetMapping("/buscar")
+    public String buscarAsinc(@RequestParam(required = false) String q,
+                              @RequestParam(required = false) TipoCultivo cultivo,
+                              Model model) {
+        model.addAttribute("parcelas", parcelaService.buscar(q, cultivo));
+        model.addAttribute("q", q);
+        model.addAttribute("cultivoSel", cultivo);
+        return "parcelas/lista :: tablaParcelas";
+    }
 }
