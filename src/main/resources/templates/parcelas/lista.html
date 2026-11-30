@@ -66,7 +66,7 @@
         </div>
     </form>
 
-    <section id="resultadosParcelas"
+    <div id="resultadosParcelas"
          th:fragment="tablaParcelas"
          aria-live="polite">
 
@@ -74,8 +74,6 @@
          class="alert alert-info">
         No hay parcelas para mostrar.
     </div>
-    </section>
-
 
     <div th:unless="${#lists.isEmpty(parcelas)}"
          class="table-responsive">
@@ -145,6 +143,7 @@
             </tr>
             </tfoot>
         </table>
+        </div>
     </div>
 </section>
 
