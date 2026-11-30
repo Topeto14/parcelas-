@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina(~{::title}, 'producciones', ~{::section})}">
+<head>
+    <title>Formulario de producción · AgroTech</title>
+</head>
+<body>
+
+<section th:with="esNueva=${produccion.id == null},
+                  hoy=${#temporals.format(
+                      #temporals.createToday(), 'yyyy-MM-dd')}">
+
+    <h1 class="mb-4"
+        th:text="${esNueva} ? 'Registrar producción' : 'Editar producción'">
+        Producción
+    </h1>
+
+    <form th:action="${esNueva}
+              ? @{/producciones}
+              : @{/producciones/{id}(id=${produccion.id})}"
+          th:object="${produccion}"
+          method="post"
+          class="card card-body shadow-sm">
+
+        <input type="hidden" th:field="*{id}">
+
+        <div class="mb-3">
+            <label for="producto" class="form-label">Producto</label>
+
+            <select id="producto"
+                    class="form-select"
+                    th:field="*{producto}"
+                    th:errorclass="is-invalid"
+                    required>
+
+                <option value="">Selecciona un producto</option>
+
+                <option th:each="p : ${productos}"
+                        th:value="${p}"
+                        th:text="${p.etiqueta}">
+                </option>
+            </select>
+
+            <div class="invalid-feedback"
+                 th:errors="*{producto}"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="cantidadKg" class="form-label">Cantidad</label>
+
+            <div class="input-group has-validation">
+                <input type="number"
+                       id="cantidadKg"
+                       class="form-control"
+                       th:field="*{cantidadKg}"
+                       th:errorclass="is-invalid"
+                       min="0"
+                       max="1000000"
+                       step="any"
+                       required>
+
+                <span class="input-group-text">kg</span>
+
+                <div class="invalid-feedback"
+                     th:errors="*{cantidadKg}"></div>
+            </div>
+
+            <div class="form-text">
+                Debe ser mayor que cero y no superar 1.000.000 kg.
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="fechaRecoleccion" class="form-label">
+                Fecha de recolección
+            </label>
+
+            <input type="date"
+                   id="fechaRecoleccion"
+                   class="form-control"
+                   th:field="*{fechaRecoleccion}"
+                   th:errorclass="is-invalid"
+                   th:max="${hoy}"
+                   required>
+
+            <div class="invalid-feedback"
+                 th:errors="*{fechaRecoleccion}"></div>
+        </div>
+
+        <fieldset class="mb-3">
+            <legend class="fs-6">Calidad</legend>
+
+            <div class="form-check form-check-inline"
+                 th:each="c : ${calidades}">
+
+                <input type="radio"
+                       class="form-check-input"
+                       th:field="*{calidad}"
+                       th:value="${c}"
+                       th:errorclass="is-invalid"
+                       required>
+
+                <label class="form-check-label"
+                       th:for="${#ids.prev('calidad')}"
+                       th:text="${c.etiqueta}">
+                    Calidad
+                </label>
+            </div>
+
+            <div class="invalid-feedback d-block"
+                 th:if="${#fields.hasErrors('calidad')}"
+                 th:errors="*{calidad}">
+            </div>
+        </fieldset>
+
+        <div class="d-flex justify-content-between mt-3">
+            <a th:href="${esNueva}
+                       ? @{/producciones}
+                       : @{/producciones/{id}(id=${produccion.id})}"
+               class="btn btn-outline-secondary">
+                Cancelar
+            </a>
+
+            <button type="submit" class="btn btn-success">
+                Guardar
+            </button>
+        </div>
+
+    </form>
+</section>
+
+</body>
+</html>

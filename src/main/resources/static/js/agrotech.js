@@ -11,3 +11,20 @@ if (modalEliminar) {
             boton.dataset.nombre;
     });
 }
+
+const cantidadKg = document.getElementById('cantidadKg');
+
+if (cantidadKg) {
+    function validarCantidad() {
+        const cantidad = cantidadKg.valueAsNumber;
+
+        cantidadKg.setCustomValidity(
+            cantidad <= 0
+                ? 'La cantidad debe ser mayor que cero.'
+                : ''
+        );
+    }
+
+    cantidadKg.addEventListener('input', validarCantidad);
+    validarCantidad();
+}
