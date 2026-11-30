@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina(~{::title}, '', ~{::section})}">
+<head>
+    <title>Página no encontrada · AgroTech</title>
+</head>
+<body>
+
+<section class="text-center py-5">
+    <i class="bi bi-search display-1 text-success"
+       aria-hidden="true"></i>
+
+    <h1 class="mt-3">404 · Página no encontrada</h1>
+
+    <p class="text-body-secondary">
+        La página o el registro que buscas no existe.
+    </p>
+
+    <p th:if="${path != null}">
+        Ruta solicitada:
+        <code th:text="${path}"></code>
+    </p>
+
+    <a th:href="@{/}" class="btn btn-success">
+        Volver al panel
+    </a>
+</section>
+
+</body>
+</html>

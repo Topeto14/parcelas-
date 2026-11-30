@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina(~{::title}, '', ~{::section})}">
+<head>
+    <title>Error del servidor · AgroTech</title>
+</head>
+<body>
+
+<section class="text-center py-5">
+    <i class="bi bi-exclamation-triangle display-1 text-warning"
+       aria-hidden="true"></i>
+
+    <h1 class="mt-3">Error del servidor</h1>
+
+    <p class="text-body-secondary">
+        No hemos podido completar la operación.
+        Inténtalo de nuevo más tarde.
+    </p>
+
+    <a th:href="@{/}" class="btn btn-success">
+        Volver al panel
+    </a>
+</section>
+
+</body>
+</html>
