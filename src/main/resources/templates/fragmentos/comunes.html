@@ -3,95 +3,86 @@
 <body>
 
 <header th:fragment="barraSuperior"
-        class="navbar navbar-dark agro-navbar px-3">
+        class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
 
-    <a class="navbar-brand fw-bold" th:href="@{/}">
+    <a class="navbar-brand ps-3" th:href="@{/}">
         <i class="bi bi-flower1 me-2"></i>AgroTech
     </a>
 
-    <button class="navbar-toggler d-md-none"
+    <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0"
+            id="sidebarToggle"
             type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#menuLateral"
-            aria-controls="menuLateral"
-            aria-expanded="false"
             aria-label="Mostrar menú">
-        <span class="navbar-toggler-icon"></span>
+        <i class="fas fa-bars"></i>
     </button>
 </header>
 
 <nav th:fragment="menuLateral(seccion)"
-     id="menuLateral"
-     class="sidebar col-md-3 col-lg-2 bg-body-tertiary collapse d-md-block">
+     class="sb-sidenav accordion sb-sidenav-dark"
+     id="sidenavAccordion">
 
-    <div class="py-4">
-        <ul class="nav flex-column gap-1">
+    <div class="sb-sidenav-menu">
+        <div class="nav">
 
-            <li class="nav-item">
-                <a class="nav-link"
-                   th:classappend="${seccion == 'inicio'} ? 'active'"
-                   th:href="@{/}">
-                    <i class="bi bi-speedometer2 me-2"></i>Panel
-                </a>
-            </li>
+            <div class="sb-sidenav-menu-heading">Principal</div>
 
-            <li class="nav-item">
-                <a class="nav-link"
-                   th:classappend="${seccion == 'parcelas'} ? 'active'"
-                   th:href="@{/parcelas}">
-                    <i class="bi bi-map me-2"></i>Parcelas
-                </a>
-            </li>
+            <a class="nav-link"
+               th:classappend="${seccion == 'inicio'} ? 'active'"
+               th:href="@{/}">
+                <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
+                Panel
+            </a>
 
-            <li class="nav-item">
-                <a class="nav-link"
-                   th:classappend="${seccion == 'sensores'} ? 'active'"
-                   th:href="@{/sensores}">
-                    <i class="bi bi-broadcast me-2"></i>Sensores
-                </a>
-            </li>
+            <a class="nav-link"
+               th:classappend="${seccion == 'parcelas'} ? 'active'"
+               th:href="@{/parcelas}">
+                <div class="sb-nav-link-icon"><i class="fas fa-map"></i></div>
+                Parcelas
+            </a>
 
-            <li class="nav-item">
-                <a class="nav-link"
-                   th:classappend="${seccion == 'producciones'} ? 'active'"
-                   th:href="@{/producciones}">
-                    <i class="bi bi-basket me-2"></i>Producción
-                </a>
-            </li>
+            <a class="nav-link"
+               th:classappend="${seccion == 'sensores'} ? 'active'"
+               th:href="@{/sensores}">
+                <div class="sb-nav-link-icon"><i class="fas fa-broadcast-tower"></i></div>
+                Sensores
+            </a>
 
-        </ul>
+            <a class="nav-link"
+               th:classappend="${seccion == 'producciones'} ? 'active'"
+               th:href="@{/producciones}">
+                <div class="sb-nav-link-icon"><i class="fas fa-seedling"></i></div>
+                Producción
+            </a>
 
-        <h2 class="h6 text-body-secondary px-3 mt-4">
-            Accesos rápidos
-        </h2>
+            <div class="sb-sidenav-menu-heading">Accesos rápidos</div>
 
-        <ul class="nav flex-column">
+            <a class="nav-link" th:href="@{/parcelas/nueva}">
+                <div class="sb-nav-link-icon"><i class="fas fa-plus-circle"></i></div>
+                Nueva parcela
+            </a>
 
-            <li class="nav-item">
-                <a class="nav-link" th:href="@{/parcelas/nueva}">
-                    <i class="bi bi-plus-circle me-2"></i>Nueva parcela
-                </a>
-            </li>
+            <a class="nav-link" th:href="@{/sensores/nuevo}">
+                <div class="sb-nav-link-icon"><i class="fas fa-plus-circle"></i></div>
+                Nuevo sensor
+            </a>
 
-            <li class="nav-item">
-                <a class="nav-link" th:href="@{/sensores/nuevo}">
-                    <i class="bi bi-plus-circle me-2"></i>Nuevo sensor
-                </a>
-            </li>
+            <a class="nav-link" th:href="@{/producciones/nueva}">
+                <div class="sb-nav-link-icon"><i class="fas fa-plus-circle"></i></div>
+                Registrar producción
+            </a>
 
-            <li class="nav-item">
-                <a class="nav-link" th:href="@{/producciones/nueva}">
-                    <i class="bi bi-plus-circle me-2"></i>Registrar producción
-                </a>
-            </li>
+        </div>
+    </div>
 
-        </ul>
+    <div class="sb-sidenav-footer">
+        <div class="small">CFGS DAW:</div>
+        AgroTech
     </div>
 </nav>
 
 <div th:fragment="mensajes"
      th:if="${mensaje}"
-     class="alert alert-success alert-dismissible fade show"
+     class="alert alert-success alert-dismissible fade show mt-4"
      role="alert">
 
     <span th:text="${mensaje}">Operación realizada</span>
@@ -103,14 +94,18 @@
 </div>
 
 <footer th:fragment="pie"
-        class="border-top mt-5 pt-3 text-center text-body-secondary">
+        class="py-4 bg-light mt-auto">
 
-    <p>
-        AgroTech · CFGS Desarrollo de Aplicaciones Web ·
-        <span th:text="${#temporals.year(#temporals.createToday())}">
-            Año
-        </span>
-    </p>
+    <div class="container-fluid px-4">
+        <div class="d-flex align-items-center justify-content-between small">
+            <div class="text-muted">
+                AgroTech · CFGS Desarrollo de Aplicaciones Web ·
+                <span th:text="${#temporals.year(#temporals.createToday())}">
+                    Año
+                </span>
+            </div>
+        </div>
+    </div>
 </footer>
 
 <button th:fragment="botonEliminar(url, nombre)"
