@@ -6,16 +6,24 @@
 </head>
 <body>
 <section>
-    <h1 class="h2 mb-4 fw-bold">Detalle de la producción</h1>
+    <h1 class="mt-4">Detalle de la producción</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a th:href="@{/}">Panel</a></li>
+        <li class="breadcrumb-item"><a th:href="@{/producciones}">Producciones</a></li>
+        <li class="breadcrumb-item active" th:text="${produccion.producto.etiqueta}">Producto</li>
+    </ol>
 
-    <div class="card shadow-sm border-0" style="max-width: 480px;">
-        <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
-            <h2 class="h5 mb-0 fw-bold" th:text="${produccion.producto.etiqueta}">Producto</h2>
+    <div class="card mb-4" style="max-width: 540px;">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+                <i class="fas fa-seedling me-1"></i>
+                <span th:text="${produccion.producto.etiqueta}">Producto</span>
+            </div>
             <span class="badge"
                   th:classappend="${produccion.calidad.name() == 'EXTRA'} ? 'bg-success' : (${produccion.calidad.name() == 'PRIMERA'} ? 'bg-primary' : 'bg-warning text-dark')"
                   th:text="${produccion.calidad.name() == 'EXTRA' ? '★ Extra' : produccion.calidad}">EXTRA</span>
         </div>
-        <div class="card-body p-4">
+        <div class="card-body">
             <dl class="row mb-0">
                 <dt class="col-sm-5 text-muted">ID de registro</dt>
                 <dd class="col-sm-7" th:text="'#' + ${produccion.id}">#1</dd>
@@ -29,7 +37,7 @@
                     th:text="${#temporals.format(produccion.fechaRecoleccion, 'dd/MM/yyyy')}">01/01/2026</dd>
             </dl>
         </div>
-        <div class="card-footer bg-white d-flex justify-content-between py-3">
+        <div class="card-footer d-flex justify-content-between">
             <a th:href="@{/producciones}" class="btn btn-outline-secondary">Volver atrás</a>
             <a th:href="@{/producciones/{id}/editar(id=${produccion.id})}" class="btn btn-primary">Editar</a>
         </div>

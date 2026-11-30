@@ -8,30 +8,26 @@
 <body>
 
 <section th:object="${sensor}">
-    <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item">
-                <a th:href="@{/sensores}">Sensores</a>
-            </li>
-            <li class="breadcrumb-item active"
-                aria-current="page"
-                th:text="*{name}">
-                Sensor
-            </li>
-        </ol>
-    </nav>
+    <h1 class="mt-4" th:text="*{name}">Sensor</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a th:href="@{/}">Panel</a></li>
+        <li class="breadcrumb-item"><a th:href="@{/sensores}">Sensores</a></li>
+        <li class="breadcrumb-item active" aria-current="page" th:text="*{name}">Sensor</li>
+    </ol>
 
-    <div class="card shadow-sm">
-        <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h1 class="h3 mb-0" th:text="*{name}">Sensor</h1>
-
-                <span class="badge text-bg-success"
-                      th:text="*{tipo}">
-                    Tipo
-                </span>
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div>
+                <i class="fas fa-broadcast-tower me-1"></i>
+                <span th:text="*{name}">Sensor</span>
             </div>
 
+            <span class="badge text-bg-success"
+                  th:text="*{tipo}">
+                Tipo
+            </span>
+        </div>
+        <div class="card-body">
             <dl class="row">
                 <dt class="col-sm-4">Identificador</dt>
                 <dd class="col-sm-8" th:text="*{id}"></dd>
