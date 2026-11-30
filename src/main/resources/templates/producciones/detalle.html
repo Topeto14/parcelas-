@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina(~{::title}, 'producciones', ~{::section})}">
+<head>
+    <title>Detalle de producción · AgroTech</title>
+</head>
+<body>
+
+<section th:object="${produccion}">
+
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a th:href="@{/producciones}">Producciones</a>
+            </li>
+
+            <li class="breadcrumb-item active"
+                aria-current="page"
+                th:text="*{producto.etiqueta}">
+                Producto
+            </li>
+        </ol>
+    </nav>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 mb-0" th:text="*{producto.etiqueta}">
+                    Producción
+                </h1>
+
+                <span th:replace="~{fragmentos/comunes :: badgeCalidad(
+                            ${produccion.calidad})}">
+                </span>
+            </div>
+
+            <dl class="row">
+                <dt class="col-sm-4">Identificador</dt>
+                <dd class="col-sm-8" th:text="*{id}"></dd>
+
+                <dt class="col-sm-4">Producto</dt>
+                <dd class="col-sm-8" th:text="*{producto.etiqueta}"></dd>
+
+                <dt class="col-sm-4">Cantidad</dt>
+                <dd class="col-sm-8"
+                    th:text="*{#numbers.formatDecimal(
+                        cantidadKg, 1, 'POINT', 1, 'COMMA')} + ' kg'">
+                </dd>
+
+                <dt class="col-sm-4">Fecha de recolección</dt>
+                <dd class="col-sm-8"
+                    th:text="*{#temporals.format(
+                        fechaRecoleccion, 'dd/MM/yyyy')}">
+                </dd>
+            </dl>
+
+            <div class="d-flex flex-wrap gap-2">
+                <a th:href="@{/producciones}"
+                   class="btn btn-secondary">
+                    Volver
+                </a>
+
+                <a th:href="@{/producciones/{id}/editar(
+                        id=${produccion.id})}"
+                   class="btn btn-primary">
+                    Editar
+                </a>
+
+                <button th:replace="~{fragmentos/comunes :: botonEliminar(
+                            @{/producciones/{id}/eliminar(
+                                id=${produccion.id})},
+                            ${produccion.producto.etiqueta})}">
+                </button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
