@@ -12,4 +12,5 @@ public interface ParcelaService {
     double superficieTotal();
     List<Parcela> buscarPorTipoCultivo(TipoCultivo tipoCultivo);
     List<Parcela> buscar(String texto, TipoCultivo cultivo);
+    long contar();
 }

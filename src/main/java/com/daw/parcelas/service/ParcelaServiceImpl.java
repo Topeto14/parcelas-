@@ -77,5 +77,8 @@ public class ParcelaServiceImpl implements ParcelaService{
                 .toList();
     }
 
-
+    @Override
+    public long contar() {
+        return parcelaRepository.count();
+    }
 }

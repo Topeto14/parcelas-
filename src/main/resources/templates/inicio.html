@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina(~{::title}, 'inicio', ~{::section})}">
+<head>
+    <title>Panel · AgroTech</title>
+</head>
+<body>
+
+<section>
+    <h1 class="mb-4">Panel de AgroTech</h1>
+
+    <div class="row g-3 mb-4">
+
+        <div th:replace="~{fragmentos/comunes :: tarjeta(
+                'Parcelas',
+                ${totalParcelas},
+                'bi-map',
+                'success')}">
+        </div>
+
+        <div th:replace="~{fragmentos/comunes :: tarjeta(
+                'Superficie total',
+                ${#numbers.formatDecimal(
+                    superficieTotal, 1, 'POINT', 2, 'COMMA')} + ' ha',
+                'bi-rulers',
+                'primary')}">
+        </div>
+
+        <div th:replace="~{fragmentos/comunes :: tarjeta(
+                'Kilos producidos',
+                ${#numbers.formatDecimal(
+                    kilosTotales, 1, 'POINT', 1, 'COMMA')} + ' kg',
+                'bi-basket',
+                'success')}">
+        </div>
+
+        <div th:replace="~{fragmentos/comunes :: tarjeta(
+                'Partidas de calidad Extra',
+                ${partidasExtra},
+                'bi-star-fill',
+                'warning')}">
+        </div>
+
+    </div>
+
+    <h2 class="h4 mb-3">Últimas producciones</h2>
+
+    <div th:if="${#lists.isEmpty(ultimasProducciones)}"
+         class="alert alert-info">
+        Todavía no hay producciones registradas.
+    </div>
+
+    <div th:unless="${#lists.isEmpty(ultimasProducciones)}"
+         class="table-responsive">
+
+        <table class="table table-striped align-middle">
+            <thead class="table-dark">
+            <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Producto</th>
+                <th scope="col">Cantidad</th>
+                <th scope="col">Calidad</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="p : ${ultimasProducciones}">
+                <td th:text="${#temporals.format(
+                        p.fechaRecoleccion, 'dd/MM/yyyy')}">
+                </td>
+
+                <td>
+                    <a th:href="@{/producciones/{id}(id=${p.id})}"
+                       th:text="${p.producto.etiqueta}">
+                        Producto
+                    </a>
+                </td>
+
+                <td th:text="${#numbers.formatDecimal(
+                        p.cantidadKg, 1, 'POINT', 1, 'COMMA')} + ' kg'">
+                </td>
+
+                <td>
+                    <span th:replace="~{fragmentos/comunes :: badgeCalidad(
+                            ${p.calidad})}">
+                    </span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <a th:href="@{/producciones}" class="btn btn-outline-success">
+        Ver todas las producciones
+    </a>
+</section>
+
+</body>
+</html>
