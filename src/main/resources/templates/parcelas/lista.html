@@ -16,7 +16,9 @@
         </a>
     </div>
 
-    <form th:action="@{/parcelas}"
+    <form id="filtrosParcelas"
+          th:action="@{/parcelas}"
+          th:attr="data-busqueda-url=@{/parcelas/buscar}"
           method="get"
           class="row g-3 align-items-end mb-4">
 
@@ -64,6 +66,9 @@
         </div>
     </form>
 
+    <div id="resultadosParcelas"
+         th:fragment="tablaParcelas"
+         aria-live="polite">
     <div th:if="${#lists.isEmpty(parcelas)}"
          class="alert alert-info">
         No hay parcelas para mostrar.
@@ -137,6 +142,7 @@
             </tr>
             </tfoot>
         </table>
+    </div>
     </div>
 </section>
 
