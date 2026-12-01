@@ -21,10 +21,10 @@ public class InicioController {
     @GetMapping("/")
     public String inicio(Model model) {
         model.addAttribute("totalParcelas", parcelaService.listarTodas().size());
-        model.addAttribute("hectareas", parcelaService.superficieTotal());
+        model.addAttribute("superficieTotal", parcelaService.superficieTotal());
         model.addAttribute("kilosTotales", produccionService.kilosTotales());
         model.addAttribute("partidasExtra", produccionService.contarPorCalidad(Calidad.EXTRA));
-        model.addAttribute("ultimas", produccionService.ultimas());
+        model.addAttribute("ultimasProducciones", produccionService.ultimas());
         return "inicio";
     }
 }
