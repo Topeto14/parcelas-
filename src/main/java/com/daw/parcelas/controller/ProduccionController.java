@@ -39,14 +39,31 @@ public class ProduccionController {
             @RequestParam(required = false) Calidad calidad,
             Model model) {
 
+        prepararListado(producto, calidad, model);
+        return "producciones/lista";
+    }
+
+    @GetMapping("/buscar")
+    public String buscar(
+            @RequestParam(required = false) Producto producto,
+            @RequestParam(required = false) Calidad calidad,
+            Model model) {
+
+        prepararListado(producto, calidad, model);
+        return "producciones/lista :: tablaProducciones";
+    }
+
+    private void prepararListado(
+            Producto producto,
+            Calidad calidad,
+            Model model) {
+
         model.addAttribute(
                 "producciones",
                 produccionService.buscar(producto, calidad));
 
         model.addAttribute("productoSel", producto);
         model.addAttribute("calidadSel", calidad);
-
-        return "producciones/lista";
     }
 
     @GetMapping("/{id}")
@@ -64,7 +81,6 @@ public class ProduccionController {
         produccion.setFechaRecoleccion(LocalDate.now());
 
         model.addAttribute("produccion", produccion);
-
         return "producciones/formulario";
     }
 
@@ -138,5 +154,4 @@ public class ProduccionController {
 
         return "redirect:/producciones";
     }
-
 }

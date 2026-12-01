@@ -29,21 +29,27 @@ if (cantidadKg) {
     validarCantidad();
 }
 
-(() => {
-    const formulario = document.getElementById('filtrosParcelas');
-    const resultados = document.getElementById('resultadosParcelas');
+document.querySelectorAll('form[data-resultados]').forEach(formulario => {
+    const idResultados = formulario.dataset.resultados;
+    const resultados = document.getElementById(idResultados);
 
-    if (!formulario || !resultados) return;
+    if (!resultados) return;
 
     let temporizador;
     let peticionEnCurso;
     let version = 0;
 
-    async function actualizarResultados() {
+    function cancelarPendiente() {
         clearTimeout(temporizador);
         peticionEnCurso?.abort();
+        version++;
+        resultados.removeAttribute('aria-busy');
+    }
 
-        const versionActual = ++version;
+    async function actualizarResultados() {
+        cancelarPendiente();
+
+        const versionActual = version;
         const controlador = new AbortController();
         peticionEnCurso = controlador;
 
@@ -76,9 +82,7 @@ if (cantidadKg) {
             const documento = new DOMParser().parseFromString(
                 html, 'text/html'
             );
-            const nuevosResultados = documento.getElementById(
-                'resultadosParcelas'
-            );
+            const nuevosResultados = documento.getElementById(idResultados);
 
             if (!nuevosResultados) {
                 throw new Error('No se encontró el fragmento de resultados');
@@ -97,21 +101,21 @@ if (cantidadKg) {
         }
     }
 
-    formulario.querySelector('[name="q"]').addEventListener('input', () => {
-        clearTimeout(temporizador);
-        peticionEnCurso?.abort();
-        version++;
-        resultados.removeAttribute('aria-busy');
+    formulario.addEventListener('input', evento => {
+        if (!evento.target.matches('input, textarea')) return;
 
+        cancelarPendiente();
         temporizador = setTimeout(actualizarResultados, 300);
     });
 
-    formulario.querySelector('[name="cultivo"]').addEventListener(
-        'change', actualizarResultados
-    );
+    formulario.addEventListener('change', evento => {
+        if (evento.target.matches('select')) {
+            actualizarResultados();
+        }
+    });
 
-    formulario.addEventListener('submit', (evento) => {
+    formulario.addEventListener('submit', evento => {
         evento.preventDefault();
         actualizarResultados();
     });
-})();
+});
