@@ -16,3 +16,12 @@
     color: white;
     background-color: var(--agro-verde);
 }
+
+[data-bs-theme="dark"] .sidebar .nav-link {
+    color: #a5d6a7;
+}
+
+[data-bs-theme="dark"] .sidebar .nav-link.active {
+    color: #fff;
+    background-color: var(--agro-verde);
+}
