@@ -9,7 +9,7 @@
             tema = guardado;
         }
     } catch {
-        // La elección sigue funcionando si el navegador bloquea el almacenamiento.
+        // El tema funciona aunque el almacenamiento no esté disponible.
     }
 
     document.documentElement.setAttribute('data-bs-theme', tema);
@@ -23,14 +23,22 @@
 
         function actualizarBoton() {
             const oscuro = tema === 'dark';
-            const etiqueta = oscuro ? 'Modo claro' : 'Modo oscuro';
 
             icono.className = oscuro
                 ? 'bi bi-sun'
                 : 'bi bi-moon-stars';
 
-            texto.textContent = etiqueta;
-            boton.setAttribute('aria-label', `Activar ${etiqueta.toLowerCase()}`);
+            texto.textContent = oscuro
+                ? boton.dataset.textoClaro
+                : boton.dataset.textoOscuro;
+
+            boton.setAttribute(
+                'aria-label',
+                oscuro
+                    ? boton.dataset.activarClaro
+                    : boton.dataset.activarOscuro
+            );
+
             boton.setAttribute('aria-pressed', String(oscuro));
         }
 
@@ -45,7 +53,7 @@
             try {
                 localStorage.setItem(clave, tema);
             } catch {
-                // El cambio se mantiene durante esta página.
+                // El cambio sigue funcionando durante esta página.
             }
         });
     });

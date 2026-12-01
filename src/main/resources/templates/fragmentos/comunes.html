@@ -9,16 +9,46 @@
         <i class="bi bi-flower1 me-2"></i>AgroTech
     </a>
 
-    <div class="d-flex align-items-center gap-2">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+
+        <div class="btn-group"
+             role="group"
+             th:attr="aria-label=#{idioma.selector}">
+
+            <a th:href="@{/(lang='es')}"
+               class="btn btn-outline-light"
+               th:classappend="${#locale.language == 'es'} ? 'active'"
+               lang="es"
+               hreflang="es">
+                Español
+            </a>
+
+            <a th:href="@{/(lang='en')}"
+               class="btn btn-outline-light"
+               th:classappend="${#locale.language == 'en'} ? 'active'"
+               lang="en"
+               hreflang="en">
+                English
+            </a>
+        </div>
+
         <button id="alternarTema"
                 type="button"
                 class="btn btn-outline-light"
-                aria-label="Activar modo oscuro"
-                aria-pressed="false">
+                aria-pressed="false"
+                th:attr="aria-label=#{tema.activarOscuro},
+                 data-texto-oscuro=#{tema.oscuro},
+                 data-texto-claro=#{tema.claro},
+                 data-activar-oscuro=#{tema.activarOscuro},
+                 data-activar-claro=#{tema.activarClaro}">
+
             <i id="iconoTema"
                class="bi bi-moon-stars"
                aria-hidden="true"></i>
-            <span id="textoTema">Modo oscuro</span>
+
+            <span id="textoTema" th:text="#{tema.oscuro}">
+        Modo oscuro
+    </span>
         </button>
 
         <button class="navbar-toggler d-md-none"
@@ -27,7 +57,7 @@
                 data-bs-target="#menuLateral"
                 aria-controls="menuLateral"
                 aria-expanded="false"
-                aria-label="Mostrar menú">
+                th:attr="aria-label=#{nav.mostrarMenu}">
             <span class="navbar-toggler-icon"></span>
         </button>
     </div>
@@ -44,7 +74,8 @@
                 <a class="nav-link"
                    th:classappend="${seccion == 'inicio'} ? 'active'"
                    th:href="@{/}">
-                    <i class="bi bi-speedometer2 me-2"></i>Panel
+                    <i class="bi bi-speedometer2 me-2"></i>
+                    <span th:text="#{nav.panel}">Panel</span>
                 </a>
             </li>
 
@@ -52,7 +83,8 @@
                 <a class="nav-link"
                    th:classappend="${seccion == 'parcelas'} ? 'active'"
                    th:href="@{/parcelas}">
-                    <i class="bi bi-map me-2"></i>Parcelas
+                    <i class="bi bi-map me-2"></i>
+                    <span th:text="#{nav.parcelas}">Parcelas</span>
                 </a>
             </li>
 
@@ -60,7 +92,8 @@
                 <a class="nav-link"
                    th:classappend="${seccion == 'sensores'} ? 'active'"
                    th:href="@{/sensores}">
-                    <i class="bi bi-broadcast me-2"></i>Sensores
+                    <i class="bi bi-broadcast me-2"></i>
+                    <span th:text="#{nav.sensores}">Sensores</span>
                 </a>
             </li>
 
@@ -68,13 +101,14 @@
                 <a class="nav-link"
                    th:classappend="${seccion == 'producciones'} ? 'active'"
                    th:href="@{/producciones}">
-                    <i class="bi bi-basket me-2"></i>Producción
+                    <i class="bi bi-basket me-2"></i>
+                    <span th:text="#{nav.producciones}">Producción</span>
                 </a>
             </li>
-
         </ul>
 
-        <h2 class="h6 text-body-secondary px-3 mt-4">
+        <h2 class="h6 text-body-secondary px-3 mt-4"
+            th:text="#{nav.accesos}">
             Accesos rápidos
         </h2>
 
@@ -82,22 +116,26 @@
 
             <li class="nav-item">
                 <a class="nav-link" th:href="@{/parcelas/nueva}">
-                    <i class="bi bi-plus-circle me-2"></i>Nueva parcela
+                    <i class="bi bi-plus-circle me-2"></i>
+                    <span th:text="#{nav.nuevaParcela}">Nueva parcela</span>
                 </a>
             </li>
 
             <li class="nav-item">
                 <a class="nav-link" th:href="@{/sensores/nuevo}">
-                    <i class="bi bi-plus-circle me-2"></i>Nuevo sensor
+                    <i class="bi bi-plus-circle me-2"></i>
+                    <span th:text="#{nav.nuevoSensor}">Nuevo sensor</span>
                 </a>
             </li>
 
             <li class="nav-item">
                 <a class="nav-link" th:href="@{/producciones/nueva}">
-                    <i class="bi bi-plus-circle me-2"></i>Registrar producción
+                    <i class="bi bi-plus-circle me-2"></i>
+                    <span th:text="#{nav.nuevaProduccion}">
+                        Registrar producción
+                    </span>
                 </a>
             </li>
-
         </ul>
     </div>
 </nav>
@@ -112,14 +150,18 @@
     <button type="button"
             class="btn-close"
             data-bs-dismiss="alert"
-            aria-label="Cerrar"></button>
+            th:attr="aria-label=#{comun.cerrar}"></button>
 </div>
 
 <footer th:fragment="pie"
         class="border-top mt-5 pt-3 text-center text-body-secondary">
 
     <p>
-        AgroTech · CFGS Desarrollo de Aplicaciones Web ·
+        AgroTech ·
+        <span th:text="#{pie.formacion}">
+            CFGS Desarrollo de Aplicaciones Web
+        </span>
+        ·
         <span th:text="${#temporals.year(#temporals.createToday())}">
             Año
         </span>
@@ -133,7 +175,8 @@
         data-bs-target="#modalEliminar"
         th:data-url="${url}"
         th:data-nombre="${nombre}">
-    <i class="bi bi-trash me-1"></i>Eliminar
+    <i class="bi bi-trash me-1"></i>
+    <span th:text="#{comun.eliminar}">Eliminar</span>
 </button>
 
 <div th:fragment="modalEliminar"
@@ -147,30 +190,38 @@
         <div class="modal-content">
 
             <div class="modal-header">
-                <h2 class="modal-title fs-5" id="modalEliminarTitulo">
+                <h2 class="modal-title fs-5"
+                    id="modalEliminarTitulo"
+                    th:text="#{modal.titulo}">
                     Confirmar eliminación
                 </h2>
 
                 <button type="button"
                         class="btn-close"
                         data-bs-dismiss="modal"
-                        aria-label="Cerrar"></button>
+                        th:attr="aria-label=#{comun.cerrar}"></button>
             </div>
 
             <div class="modal-body">
-                ¿Seguro que quieres eliminar
-                <strong id="modalEliminarNombre"></strong>?
+                <span th:text="#{modal.pregunta}">
+                    ¿Seguro que quieres eliminar
+                </span>
+                <strong id="modalEliminarNombre"></strong><span
+                    th:text="#{modal.final}">?</span>
             </div>
 
             <div class="modal-footer">
                 <button type="button"
                         class="btn btn-secondary"
-                        data-bs-dismiss="modal">
+                        data-bs-dismiss="modal"
+                        th:text="#{comun.cancelar}">
                     Cancelar
                 </button>
 
                 <form id="modalEliminarForm" method="post">
-                    <button type="submit" class="btn btn-danger">
+                    <button type="submit"
+                            class="btn btn-danger"
+                            th:text="#{comun.eliminar}">
                         Eliminar
                     </button>
                 </form>
@@ -184,21 +235,27 @@
           th:switch="${calidad?.name()}">
 
     <span th:case="'EXTRA'" class="badge text-bg-success">
-        <i class="bi bi-star-fill me-1"></i>Extra
+        <i class="bi bi-star-fill me-1"></i>
+        <span th:text="#{calidad.EXTRA}">Extra</span>
     </span>
 
-    <span th:case="'PRIMERA'" class="badge text-bg-primary">
+    <span th:case="'PRIMERA'"
+          class="badge text-bg-primary"
+          th:text="#{calidad.PRIMERA}">
         Primera
     </span>
 
-    <span th:case="'SEGUNDA'" class="badge text-bg-warning">
+    <span th:case="'SEGUNDA'"
+          class="badge text-bg-warning"
+          th:text="#{calidad.SEGUNDA}">
         Segunda
     </span>
 
-    <span th:case="*" class="badge text-bg-secondary">
+    <span th:case="*"
+          class="badge text-bg-secondary"
+          th:text="#{calidad.sin}">
         Sin calidad
     </span>
-
 </th:block>
 
 <div th:fragment="tarjeta(titulo, valor, icono, color)"
@@ -224,8 +281,8 @@
                aria-hidden="true">
             </i>
         </div>
-
     </div>
 </div>
+
 </body>
 </html>
