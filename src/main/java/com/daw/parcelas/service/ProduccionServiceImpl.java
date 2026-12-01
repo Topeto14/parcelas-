@@ -7,7 +7,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class ProduccionServiceImpl implements ProduccionService{
@@ -68,5 +70,26 @@ public class ProduccionServiceImpl implements ProduccionService{
         return produccionRepository
                 .findTop5ByOrderByFechaRecoleccionDesc();
     }
+
+    @Override
+    public Map<Producto, Double> kilosPorProducto() {
+        Map<Producto, Double> totales = new EnumMap<>(Producto.class);
+
+        for (Producto producto : Producto.values()) {
+            totales.put(producto, 0.0);
+        }
+
+        for (Produccion produccion : produccionRepository.findAll()) {
+            Producto producto = produccion.getProducto();
+
+            totales.merge(
+                    producto,
+                    produccion.getCantidadKg(),
+                    Double::sum);
+        }
+
+        return totales;
+    }
+
 
 }

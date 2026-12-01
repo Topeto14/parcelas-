@@ -25,3 +25,8 @@
     color: #fff;
     background-color: var(--agro-verde);
 }
+
+.grafico-produccion {
+    position: relative;
+    height: 350px;
+}
