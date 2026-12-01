@@ -21,6 +21,12 @@
           method="post"
           class="card card-body shadow-sm">
 
+        <div th:if="${#fields.hasErrors('*')}"
+             class="alert alert-danger"
+             role="alert">
+            Hay errores en el formulario. Revisa los campos indicados.
+        </div>
+
         <input type="hidden" th:field="*{id}">
 
         <div class="mb-3">
