@@ -31,11 +31,28 @@ public class ParcelaController {
             @RequestParam(required = false) TipoCultivo cultivo,
             Model model) {
 
+        prepararListado(q, cultivo, model);
+        return "parcelas/lista";
+    }
+
+    @GetMapping("/buscar")
+    public String buscar(
+            @RequestParam(required = false) String q,
+            @RequestParam(required = false) TipoCultivo cultivo,
+            Model model) {
+
+        prepararListado(q, cultivo, model);
+        return "parcelas/lista :: tablaParcelas";
+    }
+
+    private void prepararListado(
+            String q,
+            TipoCultivo cultivo,
+            Model model) {
+
         model.addAttribute("parcelas", parcelaService.buscar(q, cultivo));
         model.addAttribute("q", q);
         model.addAttribute("cultivoSel", cultivo);
-
-        return "parcelas/lista";
     }
 
     @GetMapping("/{id}")

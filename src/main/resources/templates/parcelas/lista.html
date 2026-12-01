@@ -66,85 +66,84 @@
         </div>
     </form>
 
-    <section id="resultadosParcelas"
+    <div id="resultadosParcelas"
          th:fragment="tablaParcelas"
          aria-live="polite">
 
-    <div th:if="${#lists.isEmpty(parcelas)}"
-         class="alert alert-info">
-        No hay parcelas para mostrar.
-    </div>
-    </section>
+        <div th:if="${#lists.isEmpty(parcelas)}"
+             class="alert alert-info">
+            No hay parcelas para mostrar.
+        </div>
 
+        <div th:unless="${#lists.isEmpty(parcelas)}"
+             class="table-responsive">
 
-    <div th:unless="${#lists.isEmpty(parcelas)}"
-         class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-dark">
+                <tr>
+                    <th scope="col">N.º</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Ubicación</th>
+                    <th scope="col">Superficie</th>
+                    <th scope="col">Cultivo</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+                </thead>
 
-        <table class="table table-striped table-hover align-middle">
-            <thead class="table-dark">
-            <tr>
-                <th scope="col">N.º</th>
-                <th scope="col">Nombre</th>
-                <th scope="col">Ubicación</th>
-                <th scope="col">Superficie</th>
-                <th scope="col">Cultivo</th>
-                <th scope="col">Acciones</th>
-            </tr>
-            </thead>
+                <tbody>
+                <tr th:each="p, estado : ${parcelas}">
+                    <td th:text="${estado.count}"></td>
 
-            <tbody>
-            <tr th:each="p, estado : ${parcelas}">
-                <td th:text="${estado.count}"></td>
+                    <td>
+                        <a th:href="@{/parcelas/{id}(id=${p.id})}"
+                           th:text="${p.nombre}">
+                            Nombre de la parcela
+                        </a>
+                    </td>
 
-                <td>
-                    <a th:href="@{/parcelas/{id}(id=${p.id})}"
-                       th:text="${p.nombre}">
-                        Nombre de la parcela
-                    </a>
-                </td>
+                    <td th:text="${p.ubicacion}"></td>
 
-                <td th:text="${p.ubicacion}"></td>
+                    <td th:text="${#numbers.formatDecimal(
+                            p.superficie, 1, 'POINT', 2, 'COMMA')} + ' ha'">
+                    </td>
 
-                <td th:text="${#numbers.formatDecimal(
-                        p.superficie, 1, 'POINT', 2, 'COMMA')} + ' ha'">
-                </td>
+                    <td>
+                        <span class="badge text-bg-success"
+                              th:text="${p.tipoCultivo?.etiqueta}">
+                        </span>
+                    </td>
 
-                <td>
-                    <span class="badge text-bg-success"
-                          th:text="${p.tipoCultivo?.etiqueta}">
-                    </span>
-                </td>
+                    <td>
+                        <a th:href="@{/parcelas/{id}/editar(id=${p.id})}"
+                           class="btn btn-sm btn-outline-primary">
+                            Editar
+                        </a>
 
-                <td>
-                    <a th:href="@{/parcelas/{id}/editar(id=${p.id})}"
-                       class="btn btn-sm btn-outline-primary">
-                        Editar
-                    </a>
+                        <button th:replace="~{fragmentos/comunes :: botonEliminar(
+                                    @{/parcelas/{id}/eliminar(id=${p.id})},
+                                    ${p.nombre})}">
+                        </button>
+                    </td>
+                </tr>
+                </tbody>
 
-                    <button th:replace="~{fragmentos/comunes :: botonEliminar(
-                                @{/parcelas/{id}/eliminar(id=${p.id})},
-                                ${p.nombre})}">
-                    </button>
-                </td>
-            </tr>
-            </tbody>
+                <tfoot>
+                <tr th:with="total=${#aggregates.sum(parcelas.![superficie])}">
+                    <td colspan="3">
+                        Parcelas mostradas:
+                        <strong th:text="${#lists.size(parcelas)}">0</strong>
+                    </td>
 
-            <tfoot>
-            <tr th:with="total=${#aggregates.sum(parcelas.![superficie])}">
-                <td colspan="3">
-                    Parcelas mostradas:
-                    <strong th:text="${#lists.size(parcelas)}">0</strong>
-                </td>
-
-                <td colspan="3">
-                    Superficie mostrada:
-                    <strong th:text="${#numbers.formatDecimal(
-                            total, 1, 'POINT', 2, 'COMMA')} + ' ha'">
-                    </strong>
-                </td>
-            </tr>
-            </tfoot>
-        </table>
+                    <td colspan="3">
+                        Superficie mostrada:
+                        <strong th:text="${#numbers.formatDecimal(
+                                total, 1, 'POINT', 2, 'COMMA')} + ' ha'">
+                        </strong>
+                    </td>
+                </tr>
+                </tfoot>
+            </table>
+        </div>
     </div>
 </section>
 
