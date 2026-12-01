@@ -64,11 +64,12 @@ public class SensorController {
             BindingResult errores,
             RedirectAttributes flash) {
 
+        sensor.setId(null);
+
         if (errores.hasErrors()) {
             return "sensores/formulario";
         }
 
-        sensor.setId(null);
         Sensor guardado = sensorService.guardar(sensor);
 
         flash.addFlashAttribute(
