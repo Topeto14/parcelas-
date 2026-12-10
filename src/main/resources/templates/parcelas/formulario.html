@@ -31,25 +31,49 @@
 
                 <div class="mb-3">
                     <label for="nombre" class="form-label fw-bold">Nombre</label>
-                    <input type="text" id="nombre" class="form-control" th:field="*{nombre}" required>
+                    <input type="text" id="nombre" class="form-control"
+                           th:field="*{nombre}"
+                           th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid'"
+                           maxlength="100" required>
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('nombre')}"
+                         th:errors="*{nombre}"></div>
                 </div>
 
                 <div class="mb-3">
                     <label for="ubicacion" class="form-label fw-bold">Ubicación</label>
-                    <input type="text" id="ubicacion" class="form-control" th:field="*{ubicacion}" required>
+                    <input type="text" id="ubicacion" class="form-control"
+                           th:field="*{ubicacion}"
+                           th:classappend="${#fields.hasErrors('ubicacion')} ? 'is-invalid'"
+                           maxlength="150" required>
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('ubicacion')}"
+                         th:errors="*{ubicacion}"></div>
                 </div>
 
                 <div class="mb-3">
                     <label for="superficie" class="form-label fw-bold">Superficie (ha)</label>
-                    <input type="number" id="superficie" class="form-control" th:field="*{superficie}" step="0.01" min="0.01" required>
+                    <input type="number" id="superficie" class="form-control"
+                           th:field="*{superficie}"
+                           th:classappend="${#fields.hasErrors('superficie')} ? 'is-invalid'"
+                           step="0.01" min="0.01" required>
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('superficie')}"
+                         th:errors="*{superficie}"></div>
                 </div>
 
                 <div class="mb-3">
                     <label for="tipoCultivo" class="form-label fw-bold">Cultivo</label>
-                    <select id="tipoCultivo" class="form-select" th:field="*{tipoCultivo}" required>
+                    <select id="tipoCultivo" class="form-select"
+                            th:field="*{tipoCultivo}"
+                            th:classappend="${#fields.hasErrors('tipoCultivo')} ? 'is-invalid'"
+                            required>
                         <option value="">-- Selecciona un cultivo --</option>
                         <option th:each="t : ${tipos}" th:value="${t}" th:text="${t.etiqueta}"></option>
                     </select>
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('tipoCultivo')}"
+                         th:errors="*{tipoCultivo}"></div>
                 </div>
 
                 <div class="d-flex justify-content-between mt-4">
