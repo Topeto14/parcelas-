@@ -1,8 +1,11 @@
 package com.daw.parcelas.controller;
 
 import com.daw.parcelas.model.Parcela;
+import com.daw.parcelas.model.Produccion;
 import com.daw.parcelas.model.TipoCultivo;
 import com.daw.parcelas.service.ParcelaService;
+import com.daw.parcelas.service.ProduccionService;
+import com.daw.parcelas.service.SensorService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,9 +20,15 @@ import java.util.List;
 public class ParcelaController {
 
     private final ParcelaService parcelaService;
+    private final SensorService sensorService;
+    private final ProduccionService produccionService;
 
-    public ParcelaController(ParcelaService parcelaService) {
+    public ParcelaController(ParcelaService parcelaService,
+                             SensorService sensorService,
+                             ProduccionService produccionService) {
         this.parcelaService = parcelaService;
+        this.sensorService = sensorService;
+        this.produccionService = produccionService;
     }
 
     @ModelAttribute("tipos")
@@ -45,7 +54,15 @@ public class ParcelaController {
 
     @GetMapping("/{id}")
     public String detalle(@PathVariable Long id, Model model) {
+        List<Produccion> producciones = produccionService.listarPorParcela(id);
+        double totalKg = producciones.stream()
+                .mapToDouble(p -> p.getCantidadKg() != null ? p.getCantidadKg() : 0.0)
+                .sum();
+
         model.addAttribute("parcela", parcelaService.buscarPorId(id));
+        model.addAttribute("sensores", sensorService.listarPorParcela(id));
+        model.addAttribute("producciones", producciones);
+        model.addAttribute("totalKg", totalKg);
         return "parcelas/detalle";
     }
 
@@ -92,8 +109,12 @@ public class ParcelaController {
 
     @PostMapping("/{id}/eliminar")
     public String eliminar(@PathVariable Long id, RedirectAttributes redirectAttributes) {
-        parcelaService.eliminar(id);
-        redirectAttributes.addFlashAttribute("exito", "Parcela eliminada correctamente");
+        try {
+            parcelaService.eliminar(id);
+            redirectAttributes.addFlashAttribute("exito", "Parcela eliminada correctamente");
+        } catch (IllegalStateException ex) {
+            redirectAttributes.addFlashAttribute("error", ex.getMessage());
+        }
         return "redirect:/parcelas";
     }
 

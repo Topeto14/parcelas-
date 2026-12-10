@@ -1,4 +1,5 @@
 package com.daw.parcelas.service;
+
 import com.daw.parcelas.model.Parcela;
 import com.daw.parcelas.model.TipoCultivo;
 
@@ -9,6 +10,7 @@ public interface ParcelaService {
     Parcela buscarPorId(Long id);
     Parcela guardar(Parcela parcela);
     void eliminar(Long id);
+    long contar();
     double superficieTotal();
     List<Parcela> buscarPorTipoCultivo(TipoCultivo tipoCultivo);
     List<Parcela> buscar(String texto, TipoCultivo cultivo);

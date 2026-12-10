@@ -10,7 +10,9 @@ public interface ProduccionService {
 
     List<Produccion> getAllProducciones();
 
-    List<Produccion> buscar(Producto producto, Calidad calidad);
+    List<Produccion> buscar(Producto producto, Calidad calidad, Long parcelaId);
+
+    List<Produccion> listarPorParcela(Long parcelaId);
 
     Produccion getProduccionById(Long id);
 

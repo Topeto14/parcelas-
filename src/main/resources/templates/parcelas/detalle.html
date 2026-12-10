@@ -15,7 +15,7 @@
         <li class="breadcrumb-item active" th:text="*{nombre}">Nombre</li>
     </ol>
 
-    <div class="card mb-4" style="max-width: 540px;">
+    <div class="card mb-4" style="max-width: 600px;">
         <div class="card-header d-flex justify-content-between align-items-center">
             <span>
                 <i class="fas fa-map me-1"></i>
@@ -49,6 +49,96 @@
                     @{/parcelas/{id}/eliminar(id=*{id})},
                     *{nombre})}">
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>
+                        <i class="fas fa-broadcast-tower me-1"></i>
+                        Sensores instalados (<span th:text="${#lists.size(sensores)}">0</span>)
+                    </span>
+                    <a th:href="@{/sensores/nuevo(parcelaId=*{id})}" class="btn btn-sm btn-success">
+                        + Añadir sensor
+                    </a>
+                </div>
+                <div class="card-body">
+                    <p th:if="${#lists.isEmpty(sensores)}" class="text-muted mb-0">
+                        No hay sensores instalados en esta parcela.
+                    </p>
+                    <div th:unless="${#lists.isEmpty(sensores)}" class="table-responsive">
+                        <table class="table table-sm table-striped align-middle mb-0">
+                            <thead class="table-dark">
+                            <tr>
+                                <th>Código</th>
+                                <th>Tipo</th>
+                                <th>Instalación</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="s : ${sensores}">
+                                <td>
+                                    <a th:href="@{/sensores/{id}(id=${s.id})}"
+                                       th:text="${s.codigo}"
+                                       class="fw-bold text-decoration-none">HS-01</a>
+                                </td>
+                                <td th:text="${s.tipo.descripcion}">Humedad</td>
+                                <td th:text="${#temporals.format(s.fechaInstalacion, 'dd/MM/yyyy')}">15/09/2026</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span>
+                        <i class="fas fa-seedling me-1"></i>
+                        Producciones (<span th:text="${#numbers.formatDecimal(totalKg, 1, 'POINT', 2, 'COMMA')} + ' kg'">0,00 kg</span>)
+                    </span>
+                    <a th:href="@{/producciones/nueva(parcelaId=*{id})}" class="btn btn-sm btn-success">
+                        + Registrar producción
+                    </a>
+                </div>
+                <div class="card-body">
+                    <p th:if="${#lists.isEmpty(producciones)}" class="text-muted mb-0">
+                        No hay producciones registradas en esta parcela.
+                    </p>
+                    <div th:unless="${#lists.isEmpty(producciones)}" class="table-responsive">
+                        <table class="table table-sm table-striped align-middle mb-0">
+                            <thead class="table-dark">
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Calidad</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="prod : ${producciones}">
+                                <td th:text="${#temporals.format(prod.fechaRecoleccion, 'dd/MM/yyyy')}">18/11/2025</td>
+                                <td>
+                                    <a th:href="@{/producciones/{id}(id=${prod.id})}"
+                                       th:text="${prod.producto.etiqueta}"
+                                       class="fw-semibold text-decoration-none">Aceituna</a>
+                                </td>
+                                <td th:text="${#numbers.formatDecimal(prod.cantidadKg, 1, 'POINT', 2, 'COMMA')} + ' kg'">18.500,00 kg</td>
+                                <td>
+                                    <span class="badge"
+                                          th:classappend="${prod.calidad.name() == 'EXTRA'} ? 'bg-success' : (${prod.calidad.name() == 'PRIMERA'} ? 'bg-primary' : 'bg-warning text-dark')"
+                                          th:text="${prod.calidad}">EXTRA</span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

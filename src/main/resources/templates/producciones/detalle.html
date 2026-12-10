@@ -28,9 +28,16 @@
                 <dt class="col-sm-5 text-muted">ID de registro</dt>
                 <dd class="col-sm-7" th:text="'#' + ${produccion.id}">#1</dd>
 
+                <dt class="col-sm-5 text-muted">Parcela</dt>
+                <dd class="col-sm-7">
+                    <a th:href="@{/parcelas/{id}(id=${produccion.parcela.id})}"
+                       th:text="${produccion.parcela.nombre}"
+                       class="fw-semibold text-decoration-none">Los Llanos</a>
+                </dd>
+
                 <dt class="col-sm-5 text-muted">Cantidad recolectada</dt>
                 <dd class="col-sm-7 fw-semibold"
-                    th:text="${#numbers.formatDecimal(produccion.cantidadKg, 1, 1)} + ' kg'">1.000,0 kg</dd>
+                    th:text="${#numbers.formatDecimal(produccion.cantidadKg, 1, 'POINT', 2, 'COMMA')} + ' kg'">1.000,00 kg</dd>
 
                 <dt class="col-sm-5 text-muted">Fecha de recolección</dt>
                 <dd class="col-sm-7"

@@ -43,6 +43,18 @@
                 </div>
 
                 <div class="mb-3">
+                    <label for="parcela" class="form-label fw-semibold">Parcela</label>
+                    <select id="parcela" th:field="*{parcela}" class="form-select"
+                            th:classappend="${#fields.hasErrors('parcela')} ? 'is-invalid'">
+                        <option value="">Selecciona una parcela...</option>
+                        <option th:each="parc : ${parcelas}"
+                                th:value="${parc.id}"
+                                th:text="${parc.nombre} + ' (' + ${parc.ubicacion} + ')'"></option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{parcela}">Error en parcela</div>
+                </div>
+
+                <div class="mb-3">
                     <label for="cantidadKg" class="form-label fw-semibold">Cantidad (kg)</label>
                     <input type="number" step="0.01" min="0.01" id="cantidadKg"
                            th:field="*{cantidadKg}" class="form-control"

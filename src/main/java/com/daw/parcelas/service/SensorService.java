@@ -7,9 +7,11 @@ import java.util.List;
 
 public interface SensorService {
     List<Sensor> listarTodos();
+    List<Sensor> listarPorParcela(Long parcelaId);
     Sensor buscarPorId(Long id);
     Sensor guardar(Sensor sensor);
-    void eliminar(Long id);
-    List<Sensor> buscar(String texto, TipoSensor tipo);
-
+    int eliminar(Long id);
+    long contar();
+    boolean codigoEnUso(String codigo, Long idActual);
+    List<Sensor> buscar(Long parcelaId, TipoSensor tipo);
 }
