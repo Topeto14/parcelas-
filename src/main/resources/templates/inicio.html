@@ -13,9 +13,9 @@
         <li class="breadcrumb-item active">Resumen general</li>
     </ol>
 
-    <!--  4 Tarjetas estilo SB Admin conectadas a InicioController -->
+    <!--/*4 Tarjetas estilo SB Admin conectadas a InicioController */-->
     <div class="row">
-        <!-- Tarjeta 1: Parcelas -->
+        <!--/*Tarjeta 1: Parcelas */-->
         <div class="col-xl-3 col-md-6">
             <div class="card bg-success text-white mb-4">
                 <div class="card-body">
@@ -29,7 +29,7 @@
             </div>
         </div>
 
-        <!-- Tarjeta 2: Superficie total -->
+        <!--/*Tarjeta 2: Superficie total */-->
         <div class="col-xl-3 col-md-6">
             <div class="card bg-primary text-white mb-4">
                 <div class="card-body">
@@ -43,7 +43,7 @@
             </div>
         </div>
 
-        <!-- Tarjeta 3: Kilos recolectados -->
+        <!--/* Tarjeta 3: Kilos recolectados */-->
         <div class="col-xl-3 col-md-6">
             <div class="card bg-warning text-white mb-4">
                 <div class="card-body">
@@ -57,7 +57,7 @@
             </div>
         </div>
 
-        <!-- Tarjeta 4: Partidas Extra -->
+        <!--/*Tarjeta 4: Partidas Extra */-->
         <div class="col-xl-3 col-md-6">
             <div class="card bg-danger text-white mb-4">
                 <div class="card-body">
@@ -72,7 +72,7 @@
         </div>
     </div>
 
-    <!-- Gráficos con datos reales de ultimasProducciones -->
+    <!--/*Gráficos con datos reales de ultimasProducciones */-->
     <div class="row">
         <div class="col-xl-6">
             <div class="card mb-4">
@@ -98,7 +98,7 @@
         </div>
     </div>
 
-    <!-- Tabla de últimas recolecciones estilo SB Admin Card -->
+    <!--/*Tabla de últimas recolecciones estilo SB Admin Card */-->
     <div class="card mb-4">
         <div class="card-header d-flex justify-content-between align-items-center">
             <div>
@@ -144,7 +144,7 @@
         </div>
     </div>
 
-    <!-- Script con datos reales inyectados desde Thymeleaf -->
+    <!--/*Script con datos reales inyectados desde Thymeleaf */-->
     <script th:inline="javascript">
         const ultimasDatos = [
             /*[# th:each="p : ${ultimasProducciones}"]*/
@@ -161,7 +161,7 @@
             Chart.defaults.global.defaultFontFamily = '-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
             Chart.defaults.global.defaultFontColor = '#292b2c';
 
-            // 1. Gráfico de área: evolución de últimas recolecciones (sin fecha)
+            //1. Gráfico de área: evolución de últimas recolecciones (sin fecha)
             const datosCronologicos = [...ultimasDatos].reverse();
             const ctxArea = document.getElementById('myAreaChart');
             if (ctxArea) {
@@ -199,8 +199,7 @@
                     }
                 });
             }
-
-            // 2. Gráfico de barras: kilos totales agrupados por producto
+            //Gráfico de barras: kilos totales agrupados por producto
             const kilosPorProducto = {};
             ultimasDatos.forEach(d => {
                 kilosPorProducto[d.producto] = (kilosPorProducto[d.producto] || 0) + Number(d.kilos || 0);

@@ -3,44 +3,51 @@
       xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina(~{::title}, 'parcelas', ~{::section})}">
 <head>
-    <title>Detalle</title>
+    <title th:text="${parcela.nombre} + ' · AgroTech'">Detalle</title>
 </head>
 <body>
 
-<section>
-    <h1 class="mt-4" th:text="${parcela.nombre}">Nombre</h1>
+<section th:object="${parcela}">
+    <h1 class="mt-4" th:text="*{nombre}">Nombre</h1>
     <ol class="breadcrumb mb-4">
         <li class="breadcrumb-item"><a th:href="@{/}">Panel</a></li>
         <li class="breadcrumb-item"><a th:href="@{/parcelas}">Parcelas</a></li>
-        <li class="breadcrumb-item active" th:text="${parcela.nombre}">Nombre</li>
+        <li class="breadcrumb-item active" th:text="*{nombre}">Nombre</li>
     </ol>
 
     <div class="card mb-4" style="max-width: 540px;">
-        <div class="card-header">
-            <i class="fas fa-map me-1"></i>
-            <span th:text="${parcela.nombre}">Nombre</span>
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span>
+                <i class="fas fa-map me-1"></i>
+                <strong th:text="*{nombre}">Nombre</strong>
+            </span>
+            <span class="badge text-bg-success" th:text="*{tipoCultivo?.etiqueta}">Cultivo</span>
         </div>
         <div class="card-body">
             <dl class="row mb-4">
                 <dt class="col-sm-4 text-muted">Identificador:</dt>
-                <dd class="col-sm-8 fw-bold" th:text="${parcela.id}"></dd>
+                <dd class="col-sm-8 fw-bold" th:text="*{id}"></dd>
 
                 <dt class="col-sm-4 text-muted">Ubicación:</dt>
-                <dd class="col-sm-8 fw-bold" th:text="${parcela.ubicacion}"></dd>
+                <dd class="col-sm-8 fw-bold" th:text="*{ubicacion}"></dd>
 
                 <dt class="col-sm-4 text-muted">Superficie:</dt>
-                <dd class="col-sm-8 fw-bold" th:text="${parcela.superficie + ' ha'}"></dd>
+                <dd class="col-sm-8 fw-bold"
+                    th:with="sup=*{superficie}"
+                    th:text="${#numbers.formatDecimal(sup, 1, 'POINT', 2, 'COMMA')} + ' ha'">0,00 ha</dd>
 
                 <dt class="col-sm-4 text-muted">Cultivo:</dt>
-                <dd class="col-sm-8 fw-bold text-success" th:text="${parcela.tipoCultivo?.etiqueta}"></dd>
+                <dd class="col-sm-8">
+                    <span class="badge text-bg-success" th:text="*{tipoCultivo?.etiqueta}">Cultivo</span>
+                </dd>
             </dl>
 
             <div class="d-flex gap-2">
-                <a th:href="@{/parcelas}" class="btn btn-secondary">Volver al listado</a>
-                <a th:href="@{/parcelas/{id}/editar(id=${parcela.id})}" class="btn btn-primary">Editar</a>
+                <a th:href="@{/parcelas}" class="btn btn-secondary">Volver</a>
+                <a th:href="@{/parcelas/{id}/editar(id=*{id})}" class="btn btn-primary">Editar</a>
                 <button th:replace="~{fragmentos/comunes :: botonEliminar(
-                    @{/parcelas/{id}/eliminar(id=${parcela.id})},
-                    ${parcela.nombre})}">
+                    @{/parcelas/{id}/eliminar(id=*{id})},
+                    *{nombre})}">
                 </button>
             </div>
         </div>
