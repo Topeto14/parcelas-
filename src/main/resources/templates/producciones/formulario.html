@@ -5,7 +5,7 @@
     <title th:text="${produccion.id == null} ? 'Nueva producción - AgroTech' : 'Editar producción - AgroTech'">Formulario</title>
 </head>
 <body>
-<section>
+<section th:with="hoy=${#temporals.format(#temporals.createToday(), 'yyyy-MM-dd')}">
     <h1 class="mt-4"
         th:text="${produccion.id == null} ? 'Registrar nueva producción' : 'Editar producción'">
         Formulario de producción
@@ -55,7 +55,9 @@
                     <label for="fechaRecoleccion" class="form-label fw-semibold">Fecha de recolección</label>
                     <input type="date" id="fechaRecoleccion" name="fechaRecoleccion"
                            th:value="${produccion.fechaRecoleccion}" class="form-control"
-                           th:classappend="${#fields.hasErrors('fechaRecoleccion')} ? 'is-invalid'">
+                           th:classappend="${#fields.hasErrors('fechaRecoleccion')} ? 'is-invalid'"
+                           required
+                           th:max="${hoy}">
                     <div class="invalid-feedback" th:errors="*{fechaRecoleccion}">Error en fecha</div>
                 </div>
 
