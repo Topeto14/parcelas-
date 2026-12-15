@@ -3,84 +3,76 @@
       xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina(~{::title}, 'sensores', ~{::section})}">
 <head>
-    <title>Detalle del sensor · AgroTech</title>
+    <title th:text="${sensor.codigo} + ' · AgroTech'">Detalle del sensor</title>
 </head>
 <body>
 
 <section th:object="${sensor}">
-    <h1 class="mt-4" th:text="*{name}">Sensor</h1>
+    <h1 class="mt-4" th:text="*{codigo}">HS-01</h1>
     <ol class="breadcrumb mb-4">
         <li class="breadcrumb-item"><a th:href="@{/}">Panel</a></li>
         <li class="breadcrumb-item"><a th:href="@{/sensores}">Sensores</a></li>
-        <li class="breadcrumb-item active" aria-current="page" th:text="*{name}">Sensor</li>
+        <li class="breadcrumb-item active" aria-current="page" th:text="*{codigo}">HS-01</li>
     </ol>
 
-    <div class="card mb-4">
+    <div class="card mb-4" style="max-width: 600px;">
         <div class="card-header d-flex justify-content-between align-items-center">
             <div>
                 <i class="fas fa-broadcast-tower me-1"></i>
-                <span th:text="*{name}">Sensor</span>
+                <strong th:text="*{codigo}">HS-01</strong>
             </div>
-
-            <span class="badge text-bg-success"
-                  th:text="*{tipo}">
-                Tipo
-            </span>
+            <span class="badge text-bg-success" th:text="*{tipo.descripcion}">Tipo</span>
         </div>
         <div class="card-body">
-            <dl class="row">
-                <dt class="col-sm-4">Identificador</dt>
-                <dd class="col-sm-8" th:text="*{id}"></dd>
+            <dl class="row mb-4">
+                <dt class="col-sm-5 text-muted">Identificador</dt>
+                <dd class="col-sm-7" th:text="'#' + *{id}">#1</dd>
 
-                <dt class="col-sm-4">Modelo</dt>
-                <dd class="col-sm-8" th:text="*{model}"></dd>
+                <dt class="col-sm-5 text-muted">Código</dt>
+                <dd class="col-sm-7 fw-bold" th:text="*{codigo}">HS-01</dd>
 
-                <dt class="col-sm-4">Unidad de medida</dt>
-                <dd class="col-sm-8"
-                    th:text="*{unidadMedida ?: 'Sin indicar'}"></dd>
+                <dt class="col-sm-5 text-muted">Tipo de sensor</dt>
+                <dd class="col-sm-7" th:text="*{tipo.descripcion}">Humedad del suelo</dd>
 
-                <dt class="col-sm-4">Estado</dt>
-                <dd class="col-sm-8"
-                    th:text="*{estado ?: 'Sin indicar'}"></dd>
+                <dt class="col-sm-5 text-muted">Unidad de medida</dt>
+                <dd class="col-sm-7" th:text="*{tipo.unidad}">%</dd>
 
-                <dt class="col-sm-4">Latitud</dt>
-                <dd class="col-sm-8"
-                    th:text="*{latitud != null
-                        ? #numbers.formatDecimal(latitud, 1, 'POINT', 6, 'COMMA')
-                        : 'Sin indicar'}"></dd>
+                <dt class="col-sm-5 text-muted">Fecha de instalación</dt>
+                <dd class="col-sm-7" th:text="*{#temporals.format(fechaInstalacion, 'dd/MM/yyyy')}">15/09/2026</dd>
 
-                <dt class="col-sm-4">Longitud</dt>
-                <dd class="col-sm-8"
-                    th:text="*{longitud != null
-                        ? #numbers.formatDecimal(longitud, 1, 'POINT', 6, 'COMMA')
-                        : 'Sin indicar'}"></dd>
+                <dt class="col-sm-5 text-muted">Parcela</dt>
+                <dd class="col-sm-7">
+                    <a th:href="@{/parcelas/{id}(id=*{parcela.id})}"
+                       th:text="*{parcela.nombre}"
+                       class="fw-semibold text-decoration-none">Los Llanos</a>
+                </dd>
 
-                <dt class="col-sm-4">Creado</dt>
-                <dd class="col-sm-8"
-                    th:text="*{creadoEn != null
-                        ? #temporals.format(creadoEn, 'dd/MM/yyyy HH:mm')
-                        : 'Sin indicar'}"></dd>
+                <dt class="col-sm-5 text-muted">Total de lecturas</dt>
+                <dd class="col-sm-7 fw-bold" th:text="${totalLecturas}">250</dd>
 
-                <dt class="col-sm-4">Última actualización</dt>
-                <dd class="col-sm-8"
-                    th:text="*{actualizadoEn != null
-                        ? #temporals.format(actualizadoEn, 'dd/MM/yyyy HH:mm')
-                        : 'Sin indicar'}"></dd>
+                <dt class="col-sm-5 text-muted">Última lectura</dt>
+                <dd class="col-sm-7" th:if="${ultimaLectura != null}">
+                    <span class="fw-semibold"
+                          th:text="${#numbers.formatDecimal(ultimaLectura.valor, 1, 'POINT', 2, 'COMMA')} + ' ' + *{tipo.unidad}">
+                        32,50 %
+                    </span>
+                    <small class="text-muted d-block"
+                           th:text="${#temporals.format(ultimaLectura.fechaHora, 'dd/MM/yyyy HH:mm')}">
+                        11/10/2026 09:00
+                    </small>
+                </dd>
+                <dd class="col-sm-7 text-muted" th:if="${ultimaLectura == null}">
+                    Sin lecturas registradas
+                </dd>
             </dl>
 
-            <div class="d-flex gap-2">
-                <a th:href="@{/sensores}" class="btn btn-secondary">
-                    Volver
-                </a>
-
-                <a th:href="@{/sensores/{id}/editar(id=*{id})}"
-                   class="btn btn-primary">
-                    Editar
-                </a>
-
+            <div class="d-flex flex-wrap gap-2">
+                <a th:href="@{/sensores}" class="btn btn-secondary">Volver</a>
+                <a th:href="@{/lecturas(sensorId=*{id})}" class="btn btn-outline-success">Ver lecturas</a>
+                <a th:href="@{/sensores/{id}/editar(id=*{id})}" class="btn btn-primary">Editar</a>
                 <button th:replace="~{fragmentos/comunes :: botonEliminar(
-                    @{/sensores/{id}/eliminar(id=${sensor.id})},
-                    ${sensor.name})}">
+                    @{/sensores/{id}/eliminar(id=*{id})},
+                    *{codigo})}">
                 </button>
             </div>
         </div>

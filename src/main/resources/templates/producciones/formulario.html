@@ -5,7 +5,7 @@
     <title th:text="${produccion.id == null} ? 'Nueva producción - AgroTech' : 'Editar producción - AgroTech'">Formulario</title>
 </head>
 <body>
-<section>
+<section th:with="hoy=${#temporals.format(#temporals.createToday(), 'yyyy-MM-dd')}">
     <h1 class="mt-4"
         th:text="${produccion.id == null} ? 'Registrar nueva producción' : 'Editar producción'">
         Formulario de producción
@@ -43,6 +43,18 @@
                 </div>
 
                 <div class="mb-3">
+                    <label for="parcela" class="form-label fw-semibold">Parcela</label>
+                    <select id="parcela" th:field="*{parcela}" class="form-select"
+                            th:classappend="${#fields.hasErrors('parcela')} ? 'is-invalid'">
+                        <option value="">Selecciona una parcela...</option>
+                        <option th:each="parc : ${parcelas}"
+                                th:value="${parc.id}"
+                                th:text="${parc.nombre} + ' (' + ${parc.ubicacion} + ')'"></option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{parcela}">Error en parcela</div>
+                </div>
+
+                <div class="mb-3">
                     <label for="cantidadKg" class="form-label fw-semibold">Cantidad (kg)</label>
                     <input type="number" step="0.01" min="0.01" id="cantidadKg"
                            th:field="*{cantidadKg}" class="form-control"
@@ -55,7 +67,9 @@
                     <label for="fechaRecoleccion" class="form-label fw-semibold">Fecha de recolección</label>
                     <input type="date" id="fechaRecoleccion" name="fechaRecoleccion"
                            th:value="${produccion.fechaRecoleccion}" class="form-control"
-                           th:classappend="${#fields.hasErrors('fechaRecoleccion')} ? 'is-invalid'">
+                           th:classappend="${#fields.hasErrors('fechaRecoleccion')} ? 'is-invalid'"
+                           required
+                           th:max="${hoy}">
                     <div class="invalid-feedback" th:errors="*{fechaRecoleccion}">Error en fecha</div>
                 </div>
 

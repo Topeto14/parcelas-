@@ -6,11 +6,13 @@ import com.daw.parcelas.model.Producto;
 import com.daw.parcelas.repository.ProduccionRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
 @Service
+@Transactional(readOnly = true)
 public class ProduccionServiceImpl implements ProduccionService {
 
     private final ProduccionRepository produccionRepository;
@@ -25,11 +27,13 @@ public class ProduccionServiceImpl implements ProduccionService {
     }
 
     @Override
-    public List<Produccion> buscar(Producto producto, Calidad calidad) {
-        return produccionRepository.findAllByOrderByFechaRecoleccionDesc().stream()
-                .filter(p -> producto == null || p.getProducto() == producto)
-                .filter(p -> calidad == null || p.getCalidad() == calidad)
-                .toList();
+    public List<Produccion> buscar(Producto producto, Calidad calidad, Long parcelaId) {
+        return produccionRepository.buscar(producto, calidad, parcelaId);
+    }
+
+    @Override
+    public List<Produccion> listarPorParcela(Long parcelaId) {
+        return produccionRepository.findByParcelaIdOrderByFechaRecoleccionDesc(parcelaId);
     }
 
     @Override
@@ -40,20 +44,20 @@ public class ProduccionServiceImpl implements ProduccionService {
     }
 
     @Override
+    @Transactional
     public void saveProduccion(Produccion produccion) {
         produccionRepository.save(produccion);
     }
 
     @Override
+    @Transactional
     public void deleteProduccionById(Long id) {
         produccionRepository.deleteById(id);
     }
 
     @Override
     public double kilosTotales() {
-        return produccionRepository.findAll().stream()
-                .mapToDouble(Produccion::getCantidadKg)
-                .sum();
+        return produccionRepository.sumarKilosTotales();
     }
 
     @Override

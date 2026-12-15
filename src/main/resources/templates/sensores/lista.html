@@ -22,6 +22,11 @@
         </a>
     </div>
 
+    <div th:if="${mensaje}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <span th:text="${mensaje}">Operación realizada</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+
     <div class="card mb-4">
         <div class="card-header">
             <i class="fas fa-filter me-1"></i>
@@ -32,57 +37,43 @@
                   method="get"
                   class="row g-3 align-items-end">
 
-                <div class="col-md-5">
-                    <label for="q" class="form-label">
-                        Nombre o modelo
-                    </label>
-
-                    <input type="search"
-                           id="q"
-                           name="q"
-                           class="form-control"
-                           th:value="${q}"
-                           placeholder="Escribe para buscar">
+                <div class="col-md-4">
+                    <label for="parcelaId" class="form-label fw-semibold">Parcela</label>
+                    <select id="parcelaId" name="parcelaId" class="form-select">
+                        <option value="">Todas las parcelas</option>
+                        <option th:each="p : ${parcelas}"
+                                th:value="${p.id}"
+                                th:text="${p.nombre}"
+                                th:selected="${p.id == parcelaIdSel}">
+                        </option>
+                    </select>
                 </div>
 
-                <div class="col-md-3">
-                    <label for="tipo" class="form-label">
-                        Tipo de sensor
-                    </label>
-
+                <div class="col-md-4">
+                    <label for="tipo" class="form-label fw-semibold">Tipo de sensor</label>
                     <select id="tipo" name="tipo" class="form-select">
-                        <option value="">Todos</option>
-
+                        <option value="">Todos los tipos</option>
                         <option th:each="t : ${tipos}"
                                 th:value="${t}"
-                                th:text="${t}"
+                                th:text="${t.descripcion}"
                                 th:selected="${t == tipoSel}">
                         </option>
                     </select>
                 </div>
 
                 <div class="col-md-4 d-flex gap-2">
-                    <button type="submit" class="btn btn-success">
-                        Filtrar
-                    </button>
-
-                    <a th:href="@{/sensores}"
-                       class="btn btn-outline-secondary">
-                        Limpiar
-                    </a>
+                    <button type="submit" class="btn btn-success">Filtrar</button>
+                    <a th:href="@{/sensores}" class="btn btn-outline-secondary">Limpiar</a>
                 </div>
-
             </form>
         </div>
     </div>
 
-    <div th:if="${#lists.isEmpty(sensores)}"
-         class="alert alert-info">
-        No hay sensores para mostrar.
+    <div th:if="${#lists.isEmpty(sensores)}" class="alert alert-info">
+        No hay sensores para mostrar con los filtros seleccionados.
     </div>
 
-    <div th:unless="${#lists.isEmpty(sensores)}"
-         class="card mb-4">
+    <div th:unless="${#lists.isEmpty(sensores)}" class="card mb-4">
         <div class="card-header">
             <i class="fas fa-table me-1"></i>
             Listado de sensores
@@ -93,45 +84,58 @@
                     <thead class="table-dark">
                     <tr>
                         <th scope="col">N.º</th>
-                        <th scope="col">Nombre</th>
-                        <th scope="col">Modelo</th>
+                        <th scope="col">Código</th>
                         <th scope="col">Tipo</th>
                         <th scope="col">Unidad</th>
-                        <th scope="col">Estado</th>
-                        <th scope="col">Acciones</th>
+                        <th scope="col">Parcela</th>
+                        <th scope="col">Fecha instalación</th>
+                        <th scope="col" class="text-end">Acciones</th>
                     </tr>
                     </thead>
 
                     <tbody>
                     <tr th:each="s, estado : ${sensores}">
-                        <td th:text="${estado.count}"></td>
+                        <td th:text="${estado.count}">1</td>
 
                         <td>
                             <a th:href="@{/sensores/{id}(id=${s.id})}"
-                               th:text="${s.name}">
-                                Nombre del sensor
+                               th:text="${s.codigo}"
+                               class="fw-bold text-decoration-none">
+                                HS-01
                             </a>
                         </td>
 
-                        <td th:text="${s.model}"></td>
-
                         <td>
                             <span class="badge text-bg-success"
-                                  th:text="${s.tipo}">
+                                  th:text="${s.tipo.descripcion}">
+                                Humedad del suelo
                             </span>
                         </td>
 
-                        <td th:text="${s.unidadMedida ?: 'Sin indicar'}"></td>
-                        <td th:text="${s.estado ?: 'Sin indicar'}"></td>
+                        <td th:text="${s.tipo.unidad}">%</td>
 
                         <td>
+                            <a th:href="@{/parcelas/{id}(id=${s.parcela.id})}"
+                               th:text="${s.parcela.nombre}"
+                               class="text-decoration-none">
+                                Los Llanos
+                            </a>
+                        </td>
+
+                        <td th:text="${#temporals.format(s.fechaInstalacion, 'dd/MM/yyyy')}">15/09/2026</td>
+
+                        <td class="text-end">
+                            <a th:href="@{/sensores/{id}(id=${s.id})}"
+                               class="btn btn-sm btn-outline-secondary">
+                                Ver
+                            </a>
                             <a th:href="@{/sensores/{id}/editar(id=${s.id})}"
                                class="btn btn-sm btn-outline-primary">
                                 Editar
                             </a>
                             <button th:replace="~{fragmentos/comunes :: botonEliminar(
                                 @{/sensores/{id}/eliminar(id=${s.id})},
-                                ${s.name})}">
+                                ${s.codigo})}">
                             </button>
                         </td>
                     </tr>
@@ -139,9 +143,9 @@
 
                     <tfoot>
                     <tr>
-                        <td colspan="7">
+                        <td colspan="7" class="fw-bold">
                             Sensores mostrados:
-                            <strong th:text="${#lists.size(sensores)}">0</strong>
+                            <span th:text="${#lists.size(sensores)}">0</span>
                         </td>
                     </tr>
                     </tfoot>

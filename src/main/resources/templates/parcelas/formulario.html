@@ -3,20 +3,20 @@
       xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina(~{::title}, 'parcelas', ~{::section})}">
 <head>
-    <title>Formulario</title>
+    <title th:text="${parcela.id == null ? 'Nueva parcela' : 'Editar parcela'} + ' · AgroTech'">Formulario</title>
 </head>
 <body>
 
-<section>
+<section th:with="esNueva=${parcela.id == null}">
     <h1 class="mt-4"
-        th:text="${parcela.id == null ? 'Nueva parcela' : 'Editar parcela'}">
+        th:text="${esNueva} ? 'Nueva parcela' : 'Editar parcela'">
         Parcela
     </h1>
     <ol class="breadcrumb mb-4">
         <li class="breadcrumb-item"><a th:href="@{/}">Panel</a></li>
         <li class="breadcrumb-item"><a th:href="@{/parcelas}">Parcelas</a></li>
         <li class="breadcrumb-item active"
-            th:text="${parcela.id == null ? 'Nueva parcela' : 'Editar parcela'}">Parcela</li>
+            th:text="${esNueva} ? 'Nueva parcela' : 'Editar parcela'">Parcela</li>
     </ol>
 
     <div class="card mb-4" style="max-width: 540px;">
@@ -25,35 +25,68 @@
             Datos de la parcela
         </div>
         <div class="card-body">
-            <form th:action="@{/parcelas}" th:object="${parcela}" method="post">
+            <form th:action="${esNueva} ? @{/parcelas} : @{/parcelas/{id}(id=${parcela.id})}"
+                  th:object="${parcela}"
+                  method="post">
+
+                <div class="alert alert-danger" th:if="${#fields.hasErrors('*')}">
+                    Por favor, revisa los errores marcados en el formulario.
+                </div>
 
                 <input type="hidden" th:field="*{id}">
 
                 <div class="mb-3">
                     <label for="nombre" class="form-label fw-bold">Nombre</label>
-                    <input type="text" id="nombre" class="form-control" th:field="*{nombre}" required>
+                    <input type="text" id="nombre" class="form-control"
+                           th:field="*{nombre}"
+                           th:errorclass="is-invalid"
+                           maxlength="60" required>
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('nombre')}"
+                         th:errors="*{nombre}"></div>
                 </div>
 
                 <div class="mb-3">
                     <label for="ubicacion" class="form-label fw-bold">Ubicación</label>
-                    <input type="text" id="ubicacion" class="form-control" th:field="*{ubicacion}" required>
+                    <input type="text" id="ubicacion" class="form-control"
+                           th:field="*{ubicacion}"
+                           th:errorclass="is-invalid"
+                           maxlength="80" required>
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('ubicacion')}"
+                         th:errors="*{ubicacion}"></div>
                 </div>
 
                 <div class="mb-3">
-                    <label for="superficie" class="form-label fw-bold">Superficie (ha)</label>
-                    <input type="number" id="superficie" class="form-control" th:field="*{superficie}" step="0.01" min="0.01" required>
+                    <label for="superficie" class="form-label fw-bold">Superficie</label>
+                    <div class="input-group has-validation">
+                        <input type="number" id="superficie" class="form-control"
+                               th:field="*{superficie}"
+                               th:errorclass="is-invalid"
+                               step="0.01" min="0.01" max="5000" required>
+                        <div class="invalid-feedback"
+                             th:if="${#fields.hasErrors('superficie')}"
+                             th:errors="*{superficie}"></div>
+                    </div>
                 </div>
 
                 <div class="mb-3">
                     <label for="tipoCultivo" class="form-label fw-bold">Cultivo</label>
-                    <select id="tipoCultivo" class="form-select" th:field="*{tipoCultivo}" required>
+                    <select id="tipoCultivo" class="form-select"
+                            th:field="*{tipoCultivo}"
+                            th:errorclass="is-invalid"
+                            required>
                         <option value="">-- Selecciona un cultivo --</option>
                         <option th:each="t : ${tipos}" th:value="${t}" th:text="${t.etiqueta}"></option>
                     </select>
+                    <div class="invalid-feedback"
+                         th:if="${#fields.hasErrors('tipoCultivo')}"
+                         th:errors="*{tipoCultivo}"></div>
                 </div>
 
                 <div class="d-flex justify-content-between mt-4">
-                    <a th:href="@{/parcelas}" class="btn btn-outline-secondary">Cancelar</a>
+                    <a th:href="${esNueva} ? @{/parcelas} : @{/parcelas/{id}(id=${parcela.id})}"
+                       class="btn btn-outline-secondary">Cancelar</a>
                     <button type="submit" class="btn btn-success px-4">Guardar</button>
                 </div>
             </form>

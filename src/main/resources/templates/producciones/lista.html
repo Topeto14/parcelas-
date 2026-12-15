@@ -21,6 +21,11 @@
         </a>
     </div>
 
+    <div th:if="${mensaje}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <span th:text="${mensaje}">Operación realizada</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+
     <div class="card mb-4">
         <div class="card-header">
             <i class="fas fa-filter me-1"></i>
@@ -28,7 +33,7 @@
         </div>
         <div class="card-body">
             <form th:action="@{/producciones}" method="get" class="row g-3 align-items-end">
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <label for="producto" class="form-label fw-semibold">Producto</label>
                     <select id="producto" name="producto" class="form-select">
                         <option value="">Todos los productos</option>
@@ -39,7 +44,7 @@
                     </select>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <label for="calidad" class="form-label fw-semibold">Calidad</label>
                     <select id="calidad" name="calidad" class="form-select">
                         <option value="">Todas las calidades</option>
@@ -50,7 +55,18 @@
                     </select>
                 </div>
 
-                <div class="col-md-4 d-flex gap-2">
+                <div class="col-md-3">
+                    <label for="parcelaId" class="form-label fw-semibold">Parcela</label>
+                    <select id="parcelaId" name="parcelaId" class="form-select">
+                        <option value="">Todas las parcelas</option>
+                        <option th:each="parc : ${parcelas}"
+                                th:value="${parc.id}"
+                                th:text="${parc.nombre}"
+                                th:selected="${parc.id == parcelaIdSel}"></option>
+                    </select>
+                </div>
+
+                <div class="col-md-3 d-flex gap-2">
                     <button type="submit" class="btn btn-primary">Filtrar</button>
                     <a th:href="@{/producciones}" class="btn btn-outline-secondary">Limpiar</a>
                 </div>
@@ -70,6 +86,7 @@
                     <tr>
                         <th>Fecha recolección</th>
                         <th>Producto</th>
+                        <th>Parcela</th>
                         <th>Cantidad (kg)</th>
                         <th>Calidad</th>
                         <th class="text-end">Acciones</th>
@@ -77,7 +94,7 @@
                     </thead>
                     <tbody>
                     <tr th:if="${#lists.isEmpty(producciones)}">
-                        <td colspan="5" class="text-center text-muted py-4">
+                        <td colspan="6" class="text-center text-muted py-4">
                             No hay producciones registradas con los filtros seleccionados.
                         </td>
                     </tr>
@@ -88,11 +105,16 @@
                                th:text="${prod.producto.etiqueta}"
                                class="fw-semibold text-decoration-none">Aceituna</a>
                         </td>
-                        <td th:text="${#numbers.formatDecimal(prod.cantidadKg, 1, 2)} + ' kg'">1000.00 kg</td>
                         <td>
-                            <span class="badge"
-                                  th:classappend="${prod.calidad.name() == 'EXTRA'} ? 'bg-success' : (${prod.calidad.name() == 'PRIMERA'} ? 'bg-primary' : 'bg-warning text-dark')"
-                                  th:text="${prod.calidad}">EXTRA</span>
+                            <a th:href="@{/parcelas/{id}(id=${prod.parcela.id})}"
+                               th:text="${prod.parcela.nombre}"
+                               class="text-decoration-none">Los Llanos</a>
+                        </td>
+                        <td th:text="${#numbers.formatDecimal(prod.cantidadKg, 1, 'POINT', 2, 'COMMA')} + ' kg'">1000,00 kg</td>
+                        <td th:switch="${prod.calidad.name()}">
+                            <span th:case="'EXTRA'" class="badge bg-success" th:text="${prod.calidad}">EXTRA</span>
+                            <span th:case="'PRIMERA'" class="badge bg-primary" th:text="${prod.calidad}">PRIMERA</span>
+                            <span th:case="'SEGUNDA'" class="badge bg-warning text-dark" th:text="${prod.calidad}">SEGUNDA</span>
                         </td>
                         <td class="text-end">
                             <a th:href="@{/producciones/{id}(id=${prod.id})}"

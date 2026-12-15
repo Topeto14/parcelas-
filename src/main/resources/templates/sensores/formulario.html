@@ -3,147 +3,99 @@
       xmlns:th="http://www.thymeleaf.org"
       th:replace="~{fragmentos/base :: pagina(~{::title}, 'sensores', ~{::section})}">
 <head>
-    <title>Formulario de sensor · AgroTech</title>
+    <title th:text="${sensor.id == null ? 'Nuevo sensor' : 'Editar sensor'} + ' · AgroTech'">Formulario</title>
 </head>
 <body>
 
-<section th:with="esNuevo=${sensor.id == null}">
+<section th:with="esNuevo=${sensor.id == null}, hoy=${#temporals.format(#temporals.createToday(), 'yyyy-MM-dd')}">
 
-    <h1 class="mt-4"
-        th:text="${esNuevo} ? 'Nuevo sensor' : 'Editar sensor'">
-        Sensor
-    </h1>
+    <h1 class="mt-4" th:text="${esNuevo} ? 'Nuevo sensor' : 'Editar sensor'">Sensor</h1>
     <ol class="breadcrumb mb-4">
         <li class="breadcrumb-item"><a th:href="@{/}">Panel</a></li>
         <li class="breadcrumb-item"><a th:href="@{/sensores}">Sensores</a></li>
         <li class="breadcrumb-item active" th:text="${esNuevo} ? 'Nuevo sensor' : 'Editar sensor'">Sensor</li>
     </ol>
 
-    <div class="card mb-4">
+    <div class="card mb-4" style="max-width: 560px;">
         <div class="card-header">
             <i class="fas fa-broadcast-tower me-1"></i>
             Datos del sensor
         </div>
         <div class="card-body">
-            <form th:action="${esNuevo}
-                      ? @{/sensores}
-                      : @{/sensores/{id}(id=${sensor.id})}"
+            <form th:action="${esNuevo} ? @{/sensores} : @{/sensores/{id}(id=${sensor.id})}"
                   th:object="${sensor}"
-                  method="post">
+                  method="post" novalidate>
+
+                <div th:if="${#fields.hasErrors('*')}" class="alert alert-danger">
+                    Revisa los campos marcados antes de guardar.
+                </div>
 
                 <input type="hidden" th:field="*{id}">
 
                 <div class="mb-3">
-                    <label for="name" class="form-label">Nombre</label>
+                    <label for="codigo" class="form-label fw-semibold">Código</label>
                     <input type="text"
-                           id="name"
-                           class="form-control"
-                           th:field="*{name}"
+                           id="codigo"
+                           class="form-control text-uppercase"
+                           th:field="*{codigo}"
                            th:errorclass="is-invalid"
+                           maxlength="20"
+                           placeholder="Ej: HS-03"
                            required>
-
-                    <div class="invalid-feedback"
-                         th:errors="*{name}"></div>
+                    <div class="invalid-feedback" th:errors="*{codigo}">Error en código</div>
                 </div>
 
                 <div class="mb-3">
-                    <label for="model" class="form-label">Modelo</label>
-                    <input type="text"
-                           id="model"
-                           class="form-control"
-                           th:field="*{model}"
-                           th:errorclass="is-invalid"
-                           required>
-
-                    <div class="invalid-feedback"
-                         th:errors="*{model}"></div>
-                </div>
-
-                <div class="mb-3">
-                    <label for="tipo" class="form-label">Tipo de sensor</label>
+                    <label for="tipo" class="form-label fw-semibold">Tipo de sensor</label>
                     <select id="tipo"
                             class="form-select"
                             th:field="*{tipo}"
                             th:errorclass="is-invalid"
                             required>
-
-                        <option value="">Selecciona un tipo</option>
-
+                        <option value="">Selecciona un tipo...</option>
                         <option th:each="t : ${tipos}"
                                 th:value="${t}"
-                                th:text="${t}">
+                                th:text="${t.descripcion} + ' (' + ${t.unidad} + ')'">
                         </option>
                     </select>
-
-                    <div class="invalid-feedback"
-                         th:errors="*{tipo}"></div>
+                    <div class="invalid-feedback" th:errors="*{tipo}">Error en tipo</div>
                 </div>
 
                 <div class="mb-3">
-                    <label for="unidadMedida" class="form-label">
-                        Unidad de medida
-                    </label>
-                    <input type="text"
-                           id="unidadMedida"
+                    <label for="fechaInstalacion" class="form-label fw-semibold">Fecha de instalación</label>
+                    <input type="date"
+                           id="fechaInstalacion"
                            class="form-control"
-                           th:field="*{unidadMedida}"
-                           placeholder="Por ejemplo: °C o %">
-                </div>
-
-                <div class="mb-3">
-                    <label for="estado" class="form-label">Estado</label>
-                    <input type="text"
-                           id="estado"
-                           class="form-control"
-                           th:field="*{estado}"
+                           th:field="*{fechaInstalacion}"
                            th:errorclass="is-invalid"
+                           th:max="${hoy}"
                            required>
-
-                    <div class="invalid-feedback"
-                         th:errors="*{estado}"></div>
+                    <div class="invalid-feedback" th:errors="*{fechaInstalacion}">Error en fecha</div>
                 </div>
 
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label for="latitud" class="form-label">Latitud</label>
-                        <input type="number"
-                               id="latitud"
-                               class="form-control"
-                               th:field="*{latitud}"
-                               th:errorclass="is-invalid"
-                               step="any">
-
-                        <div class="invalid-feedback"
-                             th:errors="*{latitud}"></div>
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-                        <label for="longitud" class="form-label">Longitud</label>
-                        <input type="number"
-                               id="longitud"
-                               class="form-control"
-                               th:field="*{longitud}"
-                               th:errorclass="is-invalid"
-                               step="any">
-
-                        <div class="invalid-feedback"
-                             th:errors="*{longitud}"></div>
-                    </div>
+                <div class="mb-4">
+                    <label for="parcela" class="form-label fw-semibold">Parcela</label>
+                    <select id="parcela"
+                            class="form-select"
+                            th:field="*{parcela}"
+                            th:errorclass="is-invalid"
+                            required>
+                        <option value="">Selecciona una parcela...</option>
+                        <option th:each="p : ${parcelas}"
+                                th:value="${p.id}"
+                                th:text="${p.nombre} + ' (' + ${p.ubicacion} + ')'">
+                        </option>
+                    </select>
+                    <div class="invalid-feedback" th:errors="*{parcela}">Error en parcela</div>
                 </div>
 
                 <div class="d-flex justify-content-between mt-3">
-                    <a th:href="${esNuevo}
-                               ? @{/sensores}
-                               : @{/sensores/{id}(id=${sensor.id})}"
+                    <a th:href="${esNuevo} ? @{/sensores} : @{/sensores/{id}(id=${sensor.id})}"
                        class="btn btn-outline-secondary">
                         Cancelar
                     </a>
-
-                    <button type="submit" class="btn btn-success">
-                        Guardar
-                    </button>
+                    <button type="submit" class="btn btn-success px-4">Guardar</button>
                 </div>
-
             </form>
         </div>
     </div>

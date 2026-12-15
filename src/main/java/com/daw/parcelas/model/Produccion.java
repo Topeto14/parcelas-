@@ -7,6 +7,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import java.time.LocalDate;
 
 @Entity
+@Table(name = "produccion")
 public class Produccion {
 
     @Id
@@ -15,21 +16,30 @@ public class Produccion {
 
     @NotNull(message = "{produccion.producto.obligatorio}")
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
     private Producto producto;
 
     @NotNull(message = "{produccion.cantidad.obligatoria}")
     @DecimalMin(value = "0.01", message = "{produccion.cantidad.rango}")
     @DecimalMax(value = "1000000", message = "{produccion.cantidad.rango}")
+    @Column(name = "cantidad_kg", nullable = false)
     private Double cantidadKg;
 
     @NotNull(message = "{produccion.fecha.obligatoria}")
     @PastOrPresent(message = "{produccion.fecha.futura}")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    @Column(name = "fecha_recoleccion", nullable = false)
     private LocalDate fechaRecoleccion;
 
     @NotNull(message = "{produccion.calidad.obligatoria}")
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
     private Calidad calidad;
+
+    @NotNull(message = "{produccion.parcela.obligatoria}")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "parcela_id", nullable = false)
+    private Parcela parcela;
 
     public Produccion() {
     }
@@ -72,5 +82,13 @@ public class Produccion {
 
     public void setCalidad(Calidad calidad) {
         this.calidad = calidad;
+    }
+
+    public Parcela getParcela() {
+        return parcela;
+    }
+
+    public void setParcela(Parcela parcela) {
+        this.parcela = parcela;
     }
 }
